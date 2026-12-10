@@ -191,8 +191,8 @@ function start() {
     }
   }
 
-  /* ───────── A 주력 진열대 (실무 프로젝트 3종) ───────── */
-  const workCols = [0xff5a3c, 0xff9a1f, 0x16b3a6];
+  /* ───────── A 주력 진열대 (실무 프로젝트 4종) ───────── */
+  const workCols = [0xff5a3c, 0xff9a1f, 0x16b3a6, 0x2e9e5b];
   const ax = -1.7, az = 0.55;
   box(store, 3.8, 0.22, 1.2, 0xf7f9f9, ax, FY + 0.11, az);
   box(store, 3.8, 1.5, 0.08, 0xf7f9f9, ax, FY + 0.97, az);
@@ -203,7 +203,7 @@ function start() {
       const y = FY + 0.22 + l * 0.5;
       if (l) box(store, 3.8, 0.04, 0.5, C.white, ax, y, az + side * 0.31, false);
       for (let k = 0; k < 12; k++) {
-        const col = new THREE.Color(workCols[Math.floor(k / 4)]).offsetHSL(0, 0, (rnd() - 0.5) * 0.08);
+        const col = new THREE.Color(workCols[Math.floor(k / 3)]).offsetHSL(0, 0, (rnd() - 0.5) * 0.08);
         const h = 0.26 + rnd() * 0.1;
         put('box', ax - 1.65 + k * 0.3, y + h / 2 + 0.02, az + side * 0.34, 0.23, h, 0.2, col);
       }
