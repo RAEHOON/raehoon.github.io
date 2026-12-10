@@ -151,13 +151,19 @@
   window.ScrollTrigger.batch('.reveal', {
     start: 'top 90%', once: true,
     onEnter: function (els) {
-      gsap.from(els, { y: 46, opacity: 0, rotationX: -14, transformPerspective: 900, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
+      // 키가 큰 성분표는 기울이면 화면 밖으로 크게 휘어 보여서 밀어 올리기만 한다
+      var tall = els.filter(function (el) { return el.classList.contains('facts'); });
+      var rest = els.filter(function (el) { return !el.classList.contains('facts'); });
+      if (tall.length) gsap.from(tall, { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform,opacity' });
+      if (rest.length) gsap.from(rest, { y: 46, opacity: 0, rotationX: -14, transformPerspective: 900, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
     }
   });
 
   // 성분표 줄이 차례로 찍힌다
-  gsap.from('.facts dl > div', { x: -18, opacity: 0, duration: 0.45, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity',
-    scrollTrigger: { trigger: '.facts dl', start: 'top 82%', once: true } });
+  $('.facts dl').forEach(function (dl) {
+    gsap.from(dl.children, { x: -18, opacity: 0, duration: 0.45, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: dl, start: 'top 90%', once: true } });
+  });
 
   // 영수증 출력
   var receipt = document.querySelector('.receipt');

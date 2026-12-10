@@ -274,7 +274,17 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
 .facts-title b{font-family:var(--f-display);font-weight:400;font-size:1.9rem;letter-spacing:.02em;line-height:1.2}
 .facts-title span{font-family:var(--f-mono);font-weight:700;font-size:.86rem}
 .facts dl > div{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:11px 0;border-bottom:1px solid var(--ink)}
-.facts dl > div:nth-child(3),.facts dl > div:nth-child(8){border-bottom-width:4px}
+.facts dl > div:last-child{border-bottom:0}
+.facts-grp{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:6px;padding:5px 12px;background:var(--ink);color:#fff;font-size:.98rem;font-weight:800;letter-spacing:.02em}
+.facts-grp small{font-family:var(--f-mono);font-size:.72rem;font-weight:700;letter-spacing:.22em;color:var(--amber)}
+.facts dd b{font-weight:800;color:var(--ink)}
+.facts > dl:first-of-type > div{border-bottom:0}
+.facts-foot{border-top:4px solid var(--ink);margin-top:2px}
+.pop-notes{position:sticky;top:92px;display:grid;gap:34px}
+.pop-note.n2{background:#bff3e6;rotate:-2.500deg;margin-top:0}
+.pop-note.n2 b{background:#0a8f73;rotate:3deg}
+.pop-note.n3{background:#ffd9e8;rotate:2deg;margin-top:0}
+.pop-note.n3 b{background:#d6336c}
 .facts dt{font-weight:800}
 .facts dd{color:#2a3246;font-size:.97rem}
 .facts-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;font-family:var(--f-mono);font-size:.82rem;font-weight:700}
@@ -328,7 +338,8 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
   .zones{grid-template-columns:repeat(3,1fr)}
   .fridge-in{grid-template-columns:repeat(2,1fr)}
   .facts-wrap{grid-template-columns:1fr}
-  .pop-note{max-width:300px;margin:0 0 0 auto}
+  .pop-notes{position:static;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+  .pop-note{margin:0}
 }
 @media (max-width:899px){
   .copy-hero{padding-bottom:20px}
@@ -362,6 +373,8 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
   .hang{padding-right:16px;gap:12px}
   .hang-code{min-width:52px;height:52px;font-size:1.9rem}
   .facts{padding:16px 16px 14px}
+  .pop-notes{grid-template-columns:1fr;gap:26px;max-width:300px;margin:14px auto 0}
+  .facts-grp{margin-top:10px}
   .facts dl > div{grid-template-columns:1fr;gap:2px}
   .facts-title b{font-size:1.5rem}
   .till-keys{grid-template-columns:1fr}

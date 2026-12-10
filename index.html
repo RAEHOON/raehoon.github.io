@@ -9,6 +9,15 @@
 <meta property="og:description" content="현장에서 실제로 쓰이는 앱과 웹을 만듭니다. Flutter · Android · Vue · GIS.">
 <meta property="og:url" content="https://raehoon.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="HOON'S 편의점 · 한래훈 포트폴리오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HOON'S 편의점 간판이 달린 밤의 편의점 3D 그림과 '현장에서 실제로 쓰이는 앱과 웹을 만듭니다' 문구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raehoon.com/assets/og.jpg">
 <meta name="theme-color" content="#080c1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -388,26 +397,63 @@
     </header>
     <div class="facts-wrap">
       <div class="facts reveal">
-        <div class="facts-title"><b>원재료명 및 함량</b><span>기술 스택 · 총 10분류</span></div>
+        <div class="facts-title"><b>원재료명 및 함량</b><span>기술 스택 · 총 20분류</span></div>
         <dl>
-          <div><dt>언어</dt><dd>Kotlin, Java, Dart, Python, PHP</dd></div>
-          <div><dt>모바일</dt><dd>Flutter (Riverpod, go_router, Drift, Hive) · Android (Jetpack, Compose)</dd></div>
-          <div><dt>웹</dt><dd>Vue 3, Leaflet</dd></div>
-          <div><dt>설계</dt><dd>MVVM, MVI, 모듈 분리 · 시퀀스 다이어그램</dd></div>
-          <div><dt>백엔드</dt><dd>FastAPI, PHP, JWT 인증, nginx, Docker Compose</dd></div>
-          <div><dt>데이터베이스</dt><dd>PostgreSQL + PostGIS, MySQL, MariaDB, SQLite (Room, Drift)</dd></div>
-          <div><dt>GIS · 지도</dt><dd>GeoServer (WMS/WFS, SLD), flutter_map, Leaflet, SHP, 좌표계 변환</dd></div>
-          <div><dt>장비 · 통신</dt><dd>RTK GNSS, BLE, Bluetooth Classic (SPP/RFCOMM), NMEA, NTRIP/RTCM</dd></div>
-          <div><dt>품질</dt><dd>단위·회귀 테스트, 부하 테스트 도구 작성 (httpx/asyncio), 정적 분석</dd></div>
-          <div><dt>AI 도구</dt><dd>Claude Code, Gemini — 설계는 직접, 구현은 AI, 리뷰와 결함 탐색은 별도 세션으로 검증</dd></div>
+          <div><dt>언어</dt><dd><b>Kotlin, Dart, Python, JavaScript</b>, Java, PHP, C#, SQL</dd></div>
         </dl>
-        <div class="facts-foot"><span>제조원 한래훈</span><span class="barcode" aria-hidden="true"></span></div>
+        <h3 class="facts-grp"><span>앱</span><small>MOBILE</small></h3>
+        <dl>
+          <div><dt>Flutter</dt><dd><b>Riverpod, go_router, Drift</b>, Hive, dio, flutter_map · 폰·태블릿·폴더블, 가로·세로 화면 대응</dd></div>
+          <div><dt>Android</dt><dd><b>Jetpack Compose, Material 3</b>, ViewModel, LiveData, Navigation, ViewBinding, Coroutines, Hilt, Room, DataStore</dd></div>
+          <div><dt>기기 기능</dt><dd>CameraX, ML Kit(얼굴 인식 · 한글 OCR), TTS · 백그라운드 재생, 생체인증, PDF 렌더링 · 필기(Jetpack Ink), WebView 브리지</dd></div>
+          <div><dt>라이브러리</dt><dd>Retrofit2, OkHttp3, Glide, Coil, kotlinx.serialization, MaterialCalendarView</dd></div>
+          <div><dt>출시</dt><dd><b>Google Play 출시</b>, 릴리스 서명 · 배포, 개발판 · 운영판 패키지 분리, AdMob · Play Billing 연동</dd></div>
+        </dl>
+        <h3 class="facts-grp"><span>웹</span><small>WEB</small></h3>
+        <dl>
+          <div><dt>프런트엔드</dt><dd><b>Vue 3, JavaScript</b>, HTML · CSS, Leaflet 웹 GIS, SVG 범례 자동 생성, HTML5 게임</dd></div>
+          <div><dt>배포</dt><dd>Vercel(Serverless Functions · Cron), GitHub Pages</dd></div>
+        </dl>
+        <h3 class="facts-grp"><span>서버</span><small>BACKEND</small></h3>
+        <dl>
+          <div><dt>백엔드</dt><dd><b>FastAPI</b>, PHP, REST API, 멀티테넌트(허브 DB + 기관별 DB 동적 연결), 지도 서버 프록시 · 권한 검사, LLM API 연동</dd></div>
+          <div><dt>인증 · 보안</dt><dd>JWT(Access/Refresh, 기기 단위 폐기), httpOnly 쿠키 · Bearer, 기기 승인제 로그인, 업로드 · 입력 검증</dd></div>
+          <div><dt>데이터베이스</dt><dd><b>PostgreSQL + PostGIS</b>, MySQL, MariaDB, SQLite(Room, Drift), Hive</dd></div>
+          <div><dt>인프라</dt><dd>nginx, Docker Compose, 개발 · 운영 환경 분리, 설치 스크립트, 접속 정보 환경변수 분리</dd></div>
+        </dl>
+        <h3 class="facts-grp"><span>GIS · 장비</span><small>FIELD</small></h3>
+        <dl>
+          <div><dt>GIS · 지도</dt><dd><b>GeoServer</b>(WMS/WFS, SLD, CQL), Leaflet, flutter_map, 좌표계 변환(EPSG:5186), 드론 정사영상, 오프라인 타일, VWorld 배경지도</dd></div>
+          <div><dt>장비 · 통신</dt><dd><b>RTK GNSS</b>, NMEA, NTRIP/RTCM(VRS), BLE, Bluetooth Classic(SPP/RFCOMM), 국가 지오이드 모델</dd></div>
+          <div><dt>성과 · 파일</dt><dd>SHP, DXF, CSV, PDF(조서 · 야장), 엑셀(OOXML 직접 생성), ZIP 보관 · 복원</dd></div>
+        </dl>
+        <h3 class="facts-grp"><span>설계 · 품질 · 도구</span><small>QUALITY</small></h3>
+        <dl>
+          <div><dt>설계</dt><dd>MVVM, MVI, 모듈 분리 · 기능 레지스트리, 시퀀스 다이어그램</dd></div>
+          <div><dt>품질</dt><dd>단위 · 회귀 · 위젯 테스트(flutter test), 부하 테스트 도구 작성(httpx/asyncio), 정적 분석, 웹 · 앱 공통 에러코드 체계</dd></div>
+          <div><dt>Open API</dt><dd>공공데이터(대학 · 학과 정보, 특일 정보), FatSecret, Toss Payments(Test), VWorld</dd></div>
+          <div><dt>AI 도구</dt><dd>Claude Code, Gemini — 설계는 직접, 구현은 AI, 리뷰와 결함 탐색은 별도 세션으로 검증</dd></div>
+          <div><dt>개발 · 협업</dt><dd>Android Studio, VSCode, IntelliJ, Postman, Git · GitHub, Slack, Figma, Discord</dd></div>
+        </dl>
+        <div class="facts-foot"><span>제조원 한래훈 · 굵은 글씨는 주원료</span><span class="barcode" aria-hidden="true"></span></div>
       </div>
-      <aside class="pop-note reveal" aria-label="점장 추천">
-        <b>점장 추천</b>
-        <p>앱과 웹부터 백엔드, 공간 DB, 지도 서버까지 전 구간 직접 제조</p>
-        <span>Flutter + Vue 3 + FastAPI + PostGIS + GeoServer</span>
-      </aside>
+      <div class="pop-notes">
+        <aside class="pop-note reveal" aria-label="점장 추천">
+          <b>점장 추천</b>
+          <p>앱과 웹부터 백엔드, 공간 DB, 지도 서버까지 전 구간 직접 제조</p>
+          <span>Flutter + Vue 3 + FastAPI + PostGIS + GeoServer</span>
+        </aside>
+        <aside class="pop-note n2 reveal" aria-label="반반 구성">
+          <b>반반 구성</b>
+          <p>앱 반, 웹 반. 같은 백엔드에 둘 다 붙여 봤습니다</p>
+          <span>Flutter · Android 앱 + Vue 3 웹 GIS</span>
+        </aside>
+        <aside class="pop-note n3 reveal" aria-label="신상품">
+          <b>신상품</b>
+          <p>Google Play에 직접 출시한 앱도 있어요</p>
+          <span>Kotlin + Jetpack Compose · 텍스트뷰어</span>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
