@@ -1,5 +1,6 @@
 // HOON'S 편의점 3D 매장 (Three.js)
-// 스크롤 진행도 p: 0 = 밤거리에서 본 매장 외관, 1 = 지붕을 연 매장 안내도
+// p: 0 = 밤거리에서 본 매장 외관, 1 = 지붕을 연 매장 안내도.
+// 스크롤이 문턱을 넘으면 전환이 시간에 따라 끝까지 재생된다 (중간에 멈춰 보이지 않게).
 import * as THREE from 'three';
 
 const root = document.documentElement;
@@ -368,7 +369,8 @@ function start() {
   function readScroll() {
     const r = track.getBoundingClientRect();
     const span = Math.max(1, r.height - innerHeight);
-    pTarget = clamp01(-r.top / span / 0.72);
+    const raw = clamp01(-r.top / span);
+    if (raw > 0.14) pTarget = 1; else if (raw < 0.06) pTarget = 0;
   }
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', (e) => {
@@ -382,14 +384,17 @@ function start() {
   const T0 = new THREE.Vector3(0, 1.7, 0.4), T1 = new THREE.Vector3(0, 0.5, -0.9), target = new THREE.Vector3();
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(15));
   const v = new THREE.Vector3();
-  let lastP = -1, mapMode = false;
+  let lastP = -1, mapMode = false, lastT = 0;
+  const DURATION = 1.7; // 전환에 걸리는 시간(초)
 
   function frame(now) {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) return;
     const t = now / 1000;
-    p += (pTarget - p) * (calm ? 1 : 0.09);
-    if (Math.abs(pTarget - p) < 0.0004) p = pTarget;
+    const dt = Math.min(0.12, Math.max(0, t - lastT)); lastT = t;
+    if (calm) p = pTarget;
+    else if (p < pTarget) p = Math.min(pTarget, p + dt / DURATION);
+    else if (p > pTarget) p = Math.max(pTarget, p - dt / DURATION);
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
 
     if (Math.abs(p - lastP) > 0.0005) {
