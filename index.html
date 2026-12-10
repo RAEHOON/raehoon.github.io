@@ -9,61 +9,193 @@
 <meta property="og:description" content="현장에서 실제로 쓰이는 앱을 만듭니다. Flutter · Android · GIS.">
 <meta property="og:url" content="https://raehoon.com/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍💻</text></svg>">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){
+  var d=document.documentElement;d.classList.add('js');
+  try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))d.classList.add('has-3d')}catch(e){}
+  try{
+    var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!calm&&!sessionStorage.getItem('hs-doors')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('hs-doors','1')}
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#">RAEHOON</a>
-    <ul>
-      <li><a href="#about">소개</a></li>
-      <li><a href="#work">실무</a></li>
-      <li><a href="#apps">앱</a></li>
-      <li class="hide-m"><a href="#skills">기술</a></li>
-      <li><a href="#contact">연락</a></li>
-    </ul>
-  </div>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-rtk" viewBox="0 0 48 48"><path d="M24 43s11-10.2 11-19a11 11 0 1 0-22 0c0 8.800 11 19 11 19z"/><circle cx="24" cy="24" r="4"/><path d="M6 12a22 22 0 0 1 8-7M42 12a22 22 0 0 0-8-7"/></symbol>
+  <symbol id="i-note" viewBox="0 0 48 48"><path d="M13 6h22a3 3 0 0 1 3 3v30a3 3 0 0 1-3 3H13z"/><path d="M13 6v36M8 13h5M8 21h5M8 29h5M8 37h5M21 17h10M21 24h10M21 31h6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 48 48"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/><path d="M9 26c5-4 7 3 12-1s6-7 9-5 5 6 9 2"/></symbol>
+  <symbol id="i-score" viewBox="0 0 48 48"><path d="M19 34V10l19-4v24"/><ellipse cx="13.500" cy="34" rx="5.500" ry="4.500"/><ellipse cx="32.500" cy="30" rx="5.500" ry="4.500"/><path d="M19 18l19-4"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 48 48"><rect x="8" y="15" width="32" height="22" rx="7"/><path d="M24 15V8M16 43l4-6M4 24v6M44 24v6"/><circle cx="24" cy="6" r="2"/><circle cx="18" cy="25" r="2.500"/><circle cx="30" cy="25" r="2.500"/><path d="M19 31.500h10"/></symbol>
+  <symbol id="i-study" viewBox="0 0 48 48"><path d="M24 12c-5-4-11-4-18-3v28c7-1 13-1 18 3 5-4 11-4 18-3V9c-7-1-13-1-18 3z"/><path d="M24 12v28"/><path d="M29 24l4 4 7-9"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="20" rx="3"/><path d="M24 27v7M16 34h16M4 34h40M9 34v8M39 34v8"/></symbol>
+</svg>
+
+<div class="doors" aria-hidden="true">
+  <div class="door door-l"><span>어서</span></div>
+  <div class="door door-r"><span>오세요</span></div>
+</div>
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="#top" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="#guide" data-spy="guide">안내도</a></li>
+    <li><a href="#owner" data-spy="owner"><em>입구</em>점장</a></li>
+    <li><a href="#aisle-a" data-spy="aisle-a"><em>A</em>실무</a></li>
+    <li><a href="#aisle-b" data-spy="aisle-b"><em>B</em>앱</a></li>
+    <li><a href="#aisle-c" data-spy="aisle-c"><em>C</em>기술</a></li>
+    <li><a href="#counter" data-spy="counter"><em>D</em>경력·연락</a></li>
+  </ul>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">모바일 앱 개발자 · Flutter · Android</div>
-    <h1>안녕하세요, 한래훈입니다.<br><span class="grad">현장에서 실제로 쓰이는 앱</span>을 만듭니다.</h1>
-    <p class="lead">앱(Flutter)부터 백엔드(FastAPI), 공간 DB(PostGIS), 지도 서버(GeoServer)까지 서비스 전 구간을 직접 만듭니다. 개발자가 불편하고 귀찮을수록 사용자는 편해진다는 생각으로 개발합니다.</p>
-    <div class="cta">
-      <a class="btn primary" href="#apps">만든 앱 보기</a>
-      <a class="btn" href="https://github.com/RAEHOON" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://velog.io/@danielhoon/posts" target="_blank" rel="noopener">Blog</a>
+<header class="stage" id="top">
+  <div class="copy-hero">
+    <div class="copy-inner">
+      <p class="eyebrow"><span class="open-dot"></span>모바일 앱 개발자 · Flutter · Android</p>
+      <h1>안녕하세요, 한래훈입니다.<br><span class="neon">현장에서 실제로 쓰이는 앱</span>을 만듭니다.</h1>
+      <p class="lead">앱(Flutter)부터 백엔드(FastAPI), 공간 DB(PostGIS), 지도 서버(GeoServer)까지 서비스 전 구간을 직접 만듭니다. 개발자가 불편하고 귀찮을수록 사용자는 편해진다는 생각으로 개발합니다.</p>
+      <div class="cta">
+        <a class="btn primary" href="#guide">매장 둘러보기</a>
+        <a class="btn" href="https://github.com/RAEHOON" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://velog.io/@danielhoon/posts" target="_blank" rel="noopener">Blog</a>
+      </div>
+      <ul class="pops" aria-label="주요 성과">
+        <li class="pop"><b>3개</b><span>입사 7개월, 하나의 기반에서 설계·개발·운영한 실무 제품</span></li>
+        <li class="pop"><b>580+</b><span>실무 프로젝트에서 작성·통과시킨 테스트</span></li>
+        <li class="pop"><b>KINTEX</b><span>2026 지오페스타 C-02 부스 출품</span></li>
+      </ul>
     </div>
-    <div class="highlights">
-      <div class="hl"><b>3개</b><span>입사 7개월, 하나의 기반에서 설계·개발·운영한 실무 제품</span></div>
-      <div class="hl"><b>580+</b><span>실무 프로젝트에서 작성·통과시킨 테스트</span></div>
-      <div class="hl"><b>KINTEX</b><span>2026 지오페스타 C-02 부스 출품</span></div>
+  </div>
+
+  <div class="stage-3d">
+    <div class="stage-pin">
+      <div class="sky" aria-hidden="true"></div>
+      <canvas id="store3d" aria-hidden="true"></canvas>
+      <div class="pins" id="pins">
+        <a class="pin z-owner" href="#owner" data-zone="owner"><b>입구</b><span>점장 소개</span></a>
+        <a class="pin z-a" href="#aisle-a" data-zone="a"><b>A</b><span>실무 프로젝트 <i>3종</i></span></a>
+        <a class="pin z-b" href="#aisle-b" data-zone="b"><b>B</b><span>만든 앱 <i>4종</i></span></a>
+        <a class="pin z-c" href="#aisle-c" data-zone="c"><b>C</b><span>기술 스택</span></a>
+        <a class="pin z-d" href="#counter" data-zone="d"><b>D</b><span>경력 · 연락</span></a>
+      </div>
+      <div class="copy-map">
+        <p class="kicker">매장 안내도</p>
+        <h2>어디에 뭐가 있는지<br>한눈에 보세요</h2>
+        <p>지붕을 열었습니다. 이름표를 누르면 그 코너로 바로 갑니다.</p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><i></i>스크롤해서 입장</div>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap about">
-    <h2>About Me</h2>
-    <p class="sub">(주)태영정보시스템 · 2026.03 ~ 재직 중</p>
-    <p>지자체 상하수도 시설물 GIS와 현장 RTK 측량 앱을 <b>2인 팀으로 설계·개발·운영</b>하고 있습니다.</p>
-    <p>현장에서 올라온 장비 로그를 직접 분석해 장비·프로토콜 수준의 원인을 찾고, 실측값으로 회귀 테스트를 고정해 같은 문제가 다시 생기지 않게 합니다.</p>
-    <p>시퀀스 다이어그램과 설계도로 먼저 구조를 잡는 습관 덕분에, 하나의 시스템을 다기관 측량 플랫폼으로 확장하고 인터넷 없이 쓰는 오프라인 앱까지 파생시킬 수 있었습니다.</p>
-    <p>개발 전에는 대학원 학사조교로 2년간 일하고, 오페라단 객원단원으로 무대에 섰습니다. 그 경험으로 현장 사용자·기획·영업과 유연하게 소통합니다.</p>
+<div class="led" aria-hidden="true">
+  <div class="led-track">
+    <span>어서오세요, HOON'S 편의점입니다 ✦ A 진열대 · 실무 프로젝트 3종 ✦ B 냉장고 · 직접 만든 앱 4종 ✦ C 코너 · 기술 스택 ✦ D 계산대 · 경력과 연락처 ✦ 2026 지오페스타 KINTEX C-02 부스 출품 ✦ </span>
+    <span>어서오세요, HOON'S 편의점입니다 ✦ A 진열대 · 실무 프로젝트 3종 ✦ B 냉장고 · 직접 만든 앱 4종 ✦ C 코너 · 기술 스택 ✦ D 계산대 · 경력과 연락처 ✦ 2026 지오페스타 KINTEX C-02 부스 출품 ✦ </span>
+  </div>
+</div>
+
+<section class="guide" id="guide" aria-labelledby="guide-title">
+  <div class="wrap">
+    <div class="guide-head">
+      <h2 id="guide-title">진열 안내</h2>
+      <p>코너마다 무엇이 놓여 있는지 정리했습니다. 상품 이름을 누르면 그 자리로 이동합니다.</p>
+    </div>
+    <ol class="zones">
+      <li class="zone z-owner">
+        <a class="zone-head" href="#owner"><span class="zone-code">입구</span><strong>점장 소개</strong><small>About Me</small></a>
+        <ul>
+          <li><a href="#owner">한래훈 · 모바일 앱 개발자</a></li>
+          <li><a href="#owner">(주)태영정보시스템 재직 중</a></li>
+        </ul>
+      </li>
+      <li class="zone z-a">
+        <a class="zone-head" href="#aisle-a"><span class="zone-code">A</span><strong>실무 프로젝트</strong><small>주력 상품 진열대 · 3종</small></a>
+        <ul>
+          <li><a href="#p-yajang">전자야장 V2</a></li>
+          <li><a href="#p-note">전자야장 노트</a></li>
+          <li><a href="#p-water">상하수도 시설물 관리 시스템</a></li>
+        </ul>
+      </li>
+      <li class="zone z-b">
+        <a class="zone-head" href="#aisle-b"><span class="zone-code">B</span><strong>만든 앱</strong><small>음료 냉장고 · 4종</small></a>
+        <ul>
+          <li><a href="#p-viewer">Hoon's뷰어</a></li>
+          <li><a href="#p-maribot">Maribot</a></li>
+          <li><a href="#p-study">오늘 공부했니?</a></li>
+          <li><a href="#p-desk">Deskterior</a></li>
+        </ul>
+      </li>
+      <li class="zone z-c">
+        <a class="zone-head" href="#aisle-c"><span class="zone-code">C</span><strong>기술 스택</strong><small>원재료 코너 · 10분류</small></a>
+        <ul>
+          <li><a href="#aisle-c">Flutter · Android</a></li>
+          <li><a href="#aisle-c">FastAPI · PostGIS</a></li>
+          <li><a href="#aisle-c">GIS · 장비 통신</a></li>
+        </ul>
+      </li>
+      <li class="zone z-d">
+        <a class="zone-head" href="#counter"><span class="zone-code">D</span><strong>경력 · 연락</strong><small>계산대</small></a>
+        <ul>
+          <li><a href="#counter">경력 영수증 4건</a></li>
+          <li><a href="#contact">이메일 · GitHub · velog</a></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+  <div class="doormat" aria-hidden="true"><span>WELCOME · 어서오세요</span></div>
+</section>
+
+<main class="store">
+
+<section class="aisle z-owner" id="owner">
+  <div class="wrap">
+    <header class="hang">
+      <span class="hang-code">입구</span>
+      <div><h2>점장 소개</h2><p>About Me · (주)태영정보시스템 · 2026.03 ~ 재직 중</p></div>
+    </header>
+    <div class="owner">
+      <div class="badge-wrap reveal">
+        <div class="lanyard" aria-hidden="true"></div>
+        <div class="badge tilt">
+          <div class="badge-top"><b>HOON'S</b><span>STAFF</span></div>
+          <div class="badge-face" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#dff7f1"/><path d="M22 112c2-24 18-34 38-34s36 10 38 34z" fill="#17c6a1"/><path d="M48 80h24l-12 14z" fill="#fff"/><circle cx="60" cy="50" r="24" fill="#ffd9b8"/><path d="M35 48c-2-20 12-30 26-30s27 9 25 28c-6-2-10-7-12-13-8 8-22 12-39 15z" fill="#1c2233"/><circle cx="51" cy="54" r="2.600" fill="#1c2233"/><circle cx="69" cy="54" r="2.600" fill="#1c2233"/><path d="M52 63c5 5 11 5 16 0" fill="none" stroke="#1c2233" stroke-width="2.600" stroke-linecap="round"/></svg>
+          </div>
+          <p class="badge-role">점장</p>
+          <p class="badge-name">한래훈</p>
+          <p class="badge-job">모바일 앱 개발자<br>Flutter · Android</p>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="owner-text">
+        <p class="reveal">지자체 상하수도 시설물 GIS와 현장 RTK 측량 앱을 <b>2인 팀으로 설계·개발·운영</b>하고 있습니다.</p>
+        <p class="reveal">현장에서 올라온 장비 로그를 직접 분석해 장비·프로토콜 수준의 원인을 찾고, 실측값으로 회귀 테스트를 고정해 같은 문제가 다시 생기지 않게 합니다.</p>
+        <p class="reveal">시퀀스 다이어그램과 설계도로 먼저 구조를 잡는 습관 덕분에, 하나의 시스템을 다기관 측량 플랫폼으로 확장하고 인터넷 없이 쓰는 오프라인 앱까지 파생시킬 수 있었습니다.</p>
+        <p class="reveal">개발 전에는 대학원 학사조교로 2년간 일하고, 오페라단 객원단원으로 무대에 섰습니다. 그 경험으로 현장 사용자·기획·영업과 유연하게 소통합니다.</p>
+        <p class="memo reveal">개발자가 불편하고 귀찮을수록<br>사용자는 편해집니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="work">
+<section class="aisle z-a" id="aisle-a">
   <div class="wrap">
-    <h2>실무 프로젝트</h2>
-    <p class="sub">세 프로젝트는 하나의 기반을 확장·파생시킨 결과입니다. 사내 프로젝트라 소스와 화면은 공개하지 않습니다.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="emoji">📡</div>
+    <header class="hang">
+      <span class="hang-code">A</span>
+      <div><h2>실무 프로젝트</h2><p>주력 상품 진열대 · 세 프로젝트는 하나의 기반을 확장·파생시킨 결과입니다. 사내 프로젝트라 소스와 화면은 공개하지 않습니다.</p></div>
+    </header>
+    <div class="shelf">
+      <article class="product tilt reveal" id="p-yajang" style="--pc:#ff5a3c">
+        <div class="pack" data-pack="box" data-label="전자야장 V2"><svg class="ico"><use href="#i-rtk"/></svg></div>
         <h3>전자야장 V2</h3>
         <div class="meta">2026.06 ~ · 운영 배포 v5 · 2인 팀 개발 주도</div>
         <p>현장 측량 인력이 태블릿에서 시설물·도면을 보고, RTK GNSS 수신기로 측점을 등록해 납품용 성과(SHP · CSV · 야장 PDF)까지 만드는 다기관 측량 플랫폼.</p>
@@ -73,10 +205,12 @@
           <li>Dart 약 35,000줄 · 테스트 275건</li>
         </ul>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">FastAPI</span><span class="tag">PostGIS</span><span class="tag">GeoServer</span><span class="tag">NTRIP</span></div>
+        <div class="rail" aria-hidden="true"><span class="rail-code">A-01</span><span class="barcode"></span><span class="rail-note">운영 배포 v5</span></div>
       </article>
-      <article class="card">
-        <div class="emoji">📒</div>
-        <h3>전자야장 노트 <span class="badge">지오페스타 출품</span></h3>
+      <article class="product tilt reveal" id="p-note" style="--pc:#ff9a1f">
+        <span class="sticker">지오페스타<br>출품</span>
+        <div class="pack" data-pack="box" data-label="전자야장 노트"><svg class="ico"><use href="#i-note"/></svg></div>
+        <h3>전자야장 노트</h3>
         <div class="meta">2026.09 ~ · 운영 배포 v0.4.23 · 사내 현장 사용 중</div>
         <p>서버 없이 기기 안에서 모든 작업이 끝나는 상하수도 시설물 현장조사용 오프라인 전자야장.</p>
         <ul>
@@ -85,10 +219,12 @@
           <li>Dart 약 34,000줄 · 테스트 309건</li>
         </ul>
         <div class="tags"><span class="tag">Flutter</span><span class="tag">Drift</span><span class="tag">flutter_map</span><span class="tag">BLE/SPP</span><span class="tag">Kotlin</span></div>
+        <div class="rail" aria-hidden="true"><span class="rail-code">A-02</span><span class="barcode"></span><span class="rail-note">운영 배포 v0.4.23</span></div>
       </article>
-      <article class="card">
-        <div class="emoji">🗺️</div>
-        <h3>상하수도 시설물 관리 시스템 <span class="badge">지오페스타 출품</span></h3>
+      <article class="product tilt reveal" id="p-water" style="--pc:#16b3a6">
+        <span class="sticker">지오페스타<br>출품</span>
+        <div class="pack" data-pack="box" data-label="상하수도 GIS"><svg class="ico"><use href="#i-map"/></svg></div>
+        <h3>상하수도 시설물 관리 시스템</h3>
         <div class="meta">2026.04 ~ 2026.09 · v1.0.0 · 웹 + 태블릿 앱</div>
         <p>지자체 상·하수도 시설물을 사무실에서 관리하는 웹 GIS와, 현장 조회·작업요청·측점 등록용 태블릿 앱.</p>
         <ul>
@@ -97,97 +233,154 @@
           <li>Docker Compose 배포 한 벌 + 설치 설명서</li>
         </ul>
         <div class="tags"><span class="tag">Vue 3</span><span class="tag">Leaflet</span><span class="tag">FastAPI</span><span class="tag">PostGIS</span><span class="tag">Flutter</span><span class="tag">Docker</span></div>
+        <div class="rail" aria-hidden="true"><span class="rail-code">A-03</span><span class="barcode"></span><span class="rail-note">v1.0.0</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="apps">
+<section class="aisle z-b" id="aisle-b">
   <div class="wrap">
-    <h2>만든 앱</h2>
-    <p class="sub">개인·팀으로 만든 앱들입니다.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="emoji">🎼</div>
-        <h3>Hoon's뷰어 (ScoreBook)</h3>
-        <div class="meta">개인 프로젝트 · Android 태블릿</div>
-        <p>서버 없이 기기 안에서 모든 것을 처리하는 안드로이드 태블릿용 악보 앱.</p>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">MVI</span></div>
-        <div class="links"><a href="https://github.com/RAEHOON/musicscore-app" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
-      <article class="card">
-        <div class="emoji">🤖</div>
-        <h3>Maribot</h3>
-        <div class="meta">개인 프로젝트 · 2025.04 ~ 2025.12 · 기여 100%</div>
-        <p>학교가 올린 자료 안에서만 학생들의 질문에 답해 행정업무 부담을 덜어주는 채팅 안내 앱. 앱과 웹을 함께 개발했습니다.</p>
-        <div class="tags"><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">LiveData</span><span class="tag">LLM API</span></div>
-        <div class="links"><a href="https://youtu.be/1syqHJ1ityQ" target="_blank" rel="noopener">시연 영상 →</a></div>
-      </article>
-      <article class="card">
-        <div class="emoji">📚</div>
-        <h3>오늘 공부했니?</h3>
-        <div class="meta">해커톤 · 3인 팀장 · 2025.12 · 기여 40%</div>
-        <p>그날 공부한 것을 찍어 올려 기록하고, 그 달의 베스트·워스트를 실시간 랭킹으로 보는 앱. 24시간 안에 완성했고 서버를 맡았습니다.</p>
-        <div class="tags"><span class="tag">Android</span><span class="tag">서버 구축</span><span class="tag">Postman</span><span class="tag">GitHub 협업</span></div>
-        <div class="links"><a href="https://youtu.be/HI4Grrag9TQ" target="_blank" rel="noopener">시연 영상 →</a><a href="https://github.com/RAEHOON/Hackathon" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
-      <article class="card">
-        <div class="emoji">🖥️</div>
-        <h3>Deskterior</h3>
-        <div class="meta">개인 프로젝트 · 2024.09 ~ 2025.03 · 기여 100%</div>
-        <p>데스크 인테리어를 공유하고, 제품 링크로 바로 검색까지 이어지는 SNS 앱. 서버부터 앱까지 혼자 만든 첫 프로젝트입니다.</p>
-        <div class="tags"><span class="tag">Android</span><span class="tag">서버 직접 구축</span><span class="tag">예외 처리</span></div>
-        <div class="links"><a href="https://youtu.be/oQnSh0XrUN4" target="_blank" rel="noopener">시연 영상 →</a><a href="https://github.com/RAEHOON/Deskterior" target="_blank" rel="noopener">GitHub →</a></div>
-      </article>
+    <header class="hang">
+      <span class="hang-code">B</span>
+      <div><h2>만든 앱</h2><p>음료 냉장고 · 개인·팀으로 만든 앱들입니다.</p></div>
+    </header>
+    <div class="fridge">
+      <div class="fridge-top" aria-hidden="true"><span>COLD APPS</span><i></i></div>
+      <div class="fridge-in">
+        <article class="product chilled tilt reveal" id="p-viewer" style="--pc:#7a5cff">
+          <div class="pack" data-pack="can" data-label="Hoon's뷰어" data-icon="i-score"><svg class="ico"><use href="#i-score"/></svg></div>
+          <h3>Hoon's뷰어 (ScoreBook)</h3>
+          <div class="meta">개인 프로젝트 · Android 태블릿</div>
+          <p>서버 없이 기기 안에서 모든 것을 처리하는 안드로이드 태블릿용 악보 앱.</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">MVI</span></div>
+          <div class="links"><a href="https://github.com/RAEHOON/musicscore-app" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="rail" aria-hidden="true"><span class="rail-code">B-01</span><span class="barcode"></span><span class="rail-note">개인 프로젝트</span></div>
+        </article>
+        <article class="product chilled tilt reveal" id="p-maribot" style="--pc:#2f7cf6">
+          <div class="pack" data-pack="can" data-label="Maribot" data-icon="i-bot"><svg class="ico"><use href="#i-bot"/></svg></div>
+          <h3>Maribot</h3>
+          <div class="meta">개인 프로젝트 · 2025.04 ~ 2025.12 · 기여 100%</div>
+          <p>학교가 올린 자료 안에서만 학생들의 질문에 답해 행정업무 부담을 덜어주는 채팅 안내 앱. 앱과 웹을 함께 개발했습니다.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">LiveData</span><span class="tag">LLM API</span></div>
+          <div class="links"><a href="https://youtu.be/1syqHJ1ityQ" target="_blank" rel="noopener">시연 영상 →</a></div>
+          <div class="rail" aria-hidden="true"><span class="rail-code">B-02</span><span class="barcode"></span><span class="rail-note">개인 프로젝트</span></div>
+        </article>
+        <article class="product chilled tilt reveal" id="p-study" style="--pc:#1fae6b">
+          <div class="pack" data-pack="can" data-label="오늘 공부했니?" data-icon="i-study"><svg class="ico"><use href="#i-study"/></svg></div>
+          <h3>오늘 공부했니?</h3>
+          <div class="meta">해커톤 · 3인 팀장 · 2025.12 · 기여 40%</div>
+          <p>그날 공부한 것을 찍어 올려 기록하고, 그 달의 베스트·워스트를 실시간 랭킹으로 보는 앱. 24시간 안에 완성했고 서버를 맡았습니다.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">서버 구축</span><span class="tag">Postman</span><span class="tag">GitHub 협업</span></div>
+          <div class="links"><a href="https://youtu.be/HI4Grrag9TQ" target="_blank" rel="noopener">시연 영상 →</a><a href="https://github.com/RAEHOON/Hackathon" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="rail" aria-hidden="true"><span class="rail-code">B-03</span><span class="barcode"></span><span class="rail-note">해커톤</span></div>
+        </article>
+        <article class="product chilled tilt reveal" id="p-desk" style="--pc:#f0569b">
+          <div class="pack" data-pack="can" data-label="Deskterior" data-icon="i-desk"><svg class="ico"><use href="#i-desk"/></svg></div>
+          <h3>Deskterior</h3>
+          <div class="meta">개인 프로젝트 · 2024.09 ~ 2025.03 · 기여 100%</div>
+          <p>데스크 인테리어를 공유하고, 제품 링크로 바로 검색까지 이어지는 SNS 앱. 서버부터 앱까지 혼자 만든 첫 프로젝트입니다.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">서버 직접 구축</span><span class="tag">예외 처리</span></div>
+          <div class="links"><a href="https://youtu.be/oQnSh0XrUN4" target="_blank" rel="noopener">시연 영상 →</a><a href="https://github.com/RAEHOON/Deskterior" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="rail" aria-hidden="true"><span class="rail-code">B-04</span><span class="barcode"></span><span class="rail-note">개인 프로젝트</span></div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="skills">
+<section class="aisle z-c" id="aisle-c">
   <div class="wrap">
-    <h2>Skills</h2>
-    <p class="sub">실무와 개인 프로젝트에서 직접 써 본 기술입니다.</p>
-    <dl class="skills">
-      <dt>언어</dt><dd>Kotlin, Java, Dart, Python, PHP</dd>
-      <dt>모바일</dt><dd>Flutter (Riverpod, go_router, Drift, Hive) · Android (Jetpack, Compose)</dd>
-      <dt>설계</dt><dd>MVVM, MVI, 모듈 분리 · 시퀀스 다이어그램</dd>
-      <dt>백엔드</dt><dd>FastAPI, PHP, JWT 인증, nginx, Docker Compose</dd>
-      <dt>데이터베이스</dt><dd>PostgreSQL + PostGIS, MySQL, MariaDB, SQLite (Room, Drift)</dd>
-      <dt>GIS · 지도</dt><dd>GeoServer (WMS/WFS, SLD), flutter_map, Leaflet, SHP, 좌표계 변환</dd>
-      <dt>장비 · 통신</dt><dd>RTK GNSS, BLE, Bluetooth Classic (SPP/RFCOMM), NMEA, NTRIP/RTCM</dd>
-      <dt>웹</dt><dd>Vue 3, Leaflet</dd>
-      <dt>품질</dt><dd>단위·회귀 테스트, 부하 테스트 도구 작성 (httpx/asyncio), 정적 분석</dd>
-      <dt>AI 도구</dt><dd>Claude Code, Gemini — 설계는 직접, 구현은 AI, 리뷰와 결함 탐색은 별도 세션으로 검증</dd>
-    </dl>
-  </div>
-</section>
-
-<section id="career">
-  <div class="wrap">
-    <h2>경력</h2>
-    <p class="sub">&nbsp;</p>
-    <div class="timeline">
-      <div class="tl"><h3>(주)태영정보시스템 · 모바일 · GIS 개발</h3><div class="meta">2026.03 ~ 재직 중</div>
-        <ul><li>상하수도 시설물 관리 시스템 v1.0, 전자야장 V2 · 전자야장 노트 개발 주도</li><li>개발/운영 환경 분리, 릴리스 서명·배포 체계 구축</li></ul></div>
-      <div class="tl"><h3>단국대학교 경영학부 학사조교</h3><div class="meta">2022.09 ~ 2023.08</div></div>
-      <div class="tl"><h3>단국대학교 무역학과 학사조교</h3><div class="meta">2021.09 ~ 2022.08</div></div>
-      <div class="tl"><h3>스칼라 · 위너 · 고려 오페라단 객원단원</h3><div class="meta">2012.03 ~ 2020.02</div></div>
+    <header class="hang">
+      <span class="hang-code">C</span>
+      <div><h2>Skills</h2><p>원재료 코너 · 실무와 개인 프로젝트에서 직접 써 본 기술입니다.</p></div>
+    </header>
+    <div class="facts-wrap">
+      <div class="facts reveal">
+        <div class="facts-title"><b>원재료명 및 함량</b><span>기술 스택 · 총 10분류</span></div>
+        <dl>
+          <div><dt>언어</dt><dd>Kotlin, Java, Dart, Python, PHP</dd></div>
+          <div><dt>모바일</dt><dd>Flutter (Riverpod, go_router, Drift, Hive) · Android (Jetpack, Compose)</dd></div>
+          <div><dt>설계</dt><dd>MVVM, MVI, 모듈 분리 · 시퀀스 다이어그램</dd></div>
+          <div><dt>백엔드</dt><dd>FastAPI, PHP, JWT 인증, nginx, Docker Compose</dd></div>
+          <div><dt>데이터베이스</dt><dd>PostgreSQL + PostGIS, MySQL, MariaDB, SQLite (Room, Drift)</dd></div>
+          <div><dt>GIS · 지도</dt><dd>GeoServer (WMS/WFS, SLD), flutter_map, Leaflet, SHP, 좌표계 변환</dd></div>
+          <div><dt>장비 · 통신</dt><dd>RTK GNSS, BLE, Bluetooth Classic (SPP/RFCOMM), NMEA, NTRIP/RTCM</dd></div>
+          <div><dt>웹</dt><dd>Vue 3, Leaflet</dd></div>
+          <div><dt>품질</dt><dd>단위·회귀 테스트, 부하 테스트 도구 작성 (httpx/asyncio), 정적 분석</dd></div>
+          <div><dt>AI 도구</dt><dd>Claude Code, Gemini — 설계는 직접, 구현은 AI, 리뷰와 결함 탐색은 별도 세션으로 검증</dd></div>
+        </dl>
+        <div class="facts-foot"><span>제조원 한래훈</span><span class="barcode" aria-hidden="true"></span></div>
+      </div>
+      <aside class="pop-note reveal" aria-label="점장 추천">
+        <b>점장 추천</b>
+        <p>앱부터 백엔드, 공간 DB, 지도 서버까지 전 구간 직접 제조</p>
+        <span>Flutter + FastAPI + PostGIS + GeoServer</span>
+      </aside>
     </div>
   </div>
 </section>
 
-<footer id="contact">
+<section class="aisle z-d" id="counter">
   <div class="wrap">
-    <h2 style="color:var(--text)">Contact</h2>
-    <p>함께 일할 기회나 앱에 대한 문의는 편하게 연락 주세요.</p>
-    <div class="cta" style="margin-top:16px">
-      <a class="btn primary" href="mailto:danielhoonten@naver.com">danielhoonten@naver.com</a>
-      <a class="btn" href="https://github.com/RAEHOON" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://velog.io/@danielhoon/posts" target="_blank" rel="noopener">velog</a>
+    <header class="hang">
+      <span class="hang-code">D</span>
+      <div><h2>경력</h2><p>계산대 · 영수증으로 뽑아 드립니다.</p></div>
+    </header>
+    <div class="counter">
+      <div class="receipt-wrap">
+        <div class="printer" aria-hidden="true"></div>
+        <div class="receipt" id="career">
+          <p class="r-brand">HOON'S 편의점</p>
+          <p class="r-sub">[경력 영수증]</p>
+          <div class="r-line"></div>
+          <div class="r-item">
+            <div class="r-date">2026.03 ~ 재직 중</div>
+            <h3>(주)태영정보시스템 · 모바일 · GIS 개발</h3>
+            <ul>
+              <li>상하수도 시설물 관리 시스템 v1.0, 전자야장 V2 · 전자야장 노트 개발 주도</li>
+              <li>개발/운영 환경 분리, 릴리스 서명·배포 체계 구축</li>
+            </ul>
+          </div>
+          <div class="r-item"><div class="r-date">2022.09 ~ 2023.08</div><h3>단국대학교 경영학부 학사조교</h3></div>
+          <div class="r-item"><div class="r-date">2021.09 ~ 2022.08</div><h3>단국대학교 무역학과 학사조교</h3></div>
+          <div class="r-item"><div class="r-date">2012.03 ~ 2020.02</div><h3>스칼라 · 위너 · 고려 오페라단 객원단원</h3></div>
+          <div class="r-line"></div>
+          <p class="r-total"><span>합계</span><b>4건</b></p>
+          <div class="barcode big" aria-hidden="true"></div>
+          <p class="r-bye">이용해 주셔서 감사합니다</p>
+        </div>
+      </div>
+
+      <div class="till reveal" id="contact">
+        <div class="till-screen">
+          <span>Contact</span>
+          <h2>계산은 이쪽에서 도와드릴게요</h2>
+          <p>함께 일할 기회나 앱에 대한 문의는 편하게 연락 주세요.</p>
+        </div>
+        <div class="till-keys">
+          <a class="key primary" href="mailto:danielhoonten@naver.com"><small>이메일</small>danielhoonten@naver.com</a>
+          <a class="key" href="https://github.com/RAEHOON" target="_blank" rel="noopener"><small>코드</small>GitHub</a>
+          <a class="key" href="https://velog.io/@danielhoon/posts" target="_blank" rel="noopener"><small>블로그</small>velog</a>
+        </div>
+      </div>
     </div>
-    <p style="margin-top:40px">© 2026 한래훈 (RAEHOON)</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="#top">처음으로</a></p>
   </div>
 </footer>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="assets/main.js" defer></script>
+<script type="module" src="assets/store3d.js" onerror="document.documentElement.classList.remove('has-3d')"></script>
 </body>
 </html>
