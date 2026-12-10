@@ -172,7 +172,7 @@ function start() {
   signGlow.scale.set(15, 4.2, 1); signGlow.position.set(0, 3.1, 4.3); roofG.add(signGlow);
 
   /* ───────── B 냉장고 (만든 앱 4종) ───────── */
-  const appCols = [0x7a5cff, 0x2f7cf6, 0x1fae6b, 0xf0569b];
+  const appCols = [0x2f7cf6, 0x7a5cff, 0x1fae6b, 0xf0569b];
   box(store, 5.8, 2.5, 0.5, C.navy, -2.05, FY + 1.25, -3.2);
   box(store, 5.8, 0.3, 0.95, 0x151a2c, -2.05, FY + 2.35, -2.98);
   box(store, 5.8, 0.2, 0.95, 0x151a2c, -2.05, FY + 0.1, -2.98);
