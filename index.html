@@ -3,10 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hoondroid</title>
+<title>한래훈 | 모바일 앱 개발자 (Flutter · Android)</title>
+<meta name="description" content="현장에서 실제로 쓰이는 앱을 만드는 모바일 개발자 한래훈의 포트폴리오. Flutter · Android · FastAPI · PostGIS.">
+<meta property="og:title" content="한래훈 | 모바일 앱 개발자">
+<meta property="og:description" content="현장에서 실제로 쓰이는 앱을 만듭니다. Flutter · Android · GIS.">
+<meta property="og:url" content="https://raehoon.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍💻</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>hoondroid</h1>
-<p>안드로이드 앱을 만듭니다.</p>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">RAEHOON</a>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#work">실무</a></li>
+      <li><a href="#apps">앱</a></li>
+      <li class="hide-m"><a href="#skills">기술</a></li>
+      <li><a href="#contact">연락</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">모바일 앱 개발자 · Flutter · Android</div>
+    <h1>안녕하세요, 한래훈입니다.<br><span class="grad">현장에서 실제로 쓰이는 앱</span>을 만듭니다.</h1>
+    <p class="lead">앱(Flutter)부터 백엔드(FastAPI), 공간 DB(PostGIS), 지도 서버(GeoServer)까지 서비스 전 구간을 직접 만듭니다. 개발자가 불편하고 귀찮을수록 사용자는 편해진다는 생각으로 개발합니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#apps">만든 앱 보기</a>
+      <a class="btn" href="https://github.com/RAEHOON" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://velog.io/@danielhoon/posts" target="_blank" rel="noopener">Blog</a>
+    </div>
+    <div class="highlights">
+      <div class="hl"><b>3개</b><span>입사 7개월, 하나의 기반에서 설계·개발·운영한 실무 제품</span></div>
+      <div class="hl"><b>580+</b><span>실무 프로젝트에서 작성·통과시킨 테스트</span></div>
+      <div class="hl"><b>KINTEX</b><span>2026 지오페스타 C-02 부스 출품</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <h2>About Me</h2>
+    <p class="sub">(주)태영정보시스템 · 2026.03 ~ 재직 중</p>
+    <p>지자체 상하수도 시설물 GIS와 현장 RTK 측량 앱을 <b>2인 팀으로 설계·개발·운영</b>하고 있습니다.</p>
+    <p>현장에서 올라온 장비 로그를 직접 분석해 장비·프로토콜 수준의 원인을 찾고, 실측값으로 회귀 테스트를 고정해 같은 문제가 다시 생기지 않게 합니다.</p>
+    <p>시퀀스 다이어그램과 설계도로 먼저 구조를 잡는 습관 덕분에, 하나의 시스템을 다기관 측량 플랫폼으로 확장하고 인터넷 없이 쓰는 오프라인 앱까지 파생시킬 수 있었습니다.</p>
+    <p>개발 전에는 대학원 학사조교로 2년간 일하고, 오페라단 객원단원으로 무대에 섰습니다. 그 경험으로 현장 사용자·기획·영업과 유연하게 소통합니다.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>실무 프로젝트</h2>
+    <p class="sub">세 프로젝트는 하나의 기반을 확장·파생시킨 결과입니다. 사내 프로젝트라 소스와 화면은 공개하지 않습니다.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="emoji">📡</div>
+        <h3>전자야장 V2</h3>
+        <div class="meta">2026.06 ~ · 운영 배포 v5 · 2인 팀 개발 주도</div>
+        <p>현장 측량 인력이 태블릿에서 시설물·도면을 보고, RTK GNSS 수신기로 측점을 등록해 납품용 성과(SHP · CSV · 야장 PDF)까지 만드는 다기관 측량 플랫폼.</p>
+        <ul>
+          <li>멀티테넌트: 기관 추가 시 코드 수정 없이 등록만으로 확장</li>
+          <li>수신기 NMEA 로그를 직접 분석해 표고 23.6m 오차 원인 규명</li>
+          <li>Dart 약 35,000줄 · 테스트 275건</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">FastAPI</span><span class="tag">PostGIS</span><span class="tag">GeoServer</span><span class="tag">NTRIP</span></div>
+      </article>
+      <article class="card">
+        <div class="emoji">📒</div>
+        <h3>전자야장 노트 <span class="badge">지오페스타 출품</span></h3>
+        <div class="meta">2026.09 ~ · 운영 배포 v0.4.23 · 사내 현장 사용 중</div>
+        <p>서버 없이 기기 안에서 모든 작업이 끝나는 상하수도 시설물 현장조사용 오프라인 전자야장.</p>
+        <ul>
+          <li>판매 단위로 기능을 켜고 끄는 기능 레지스트리 설계</li>
+          <li>블루투스 RFCOMM 두 기기 사진 전송 (Kotlin 서버 직접 구현)</li>
+          <li>Dart 약 34,000줄 · 테스트 309건</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Drift</span><span class="tag">flutter_map</span><span class="tag">BLE/SPP</span><span class="tag">Kotlin</span></div>
+      </article>
+      <article class="card">
+        <div class="emoji">🗺️</div>
+        <h3>상하수도 시설물 관리 시스템 <span class="badge">지오페스타 출품</span></h3>
+        <div class="meta">2026.04 ~ 2026.09 · v1.0.0 · 웹 + 태블릿 앱</div>
+        <p>지자체 상·하수도 시설물을 사무실에서 관리하는 웹 GIS와, 현장 조회·작업요청·측점 등록용 태블릿 앱.</p>
+        <ul>
+          <li>부하 테스트 도구를 직접 작성해 p95 응답시간 기준으로 개선</li>
+          <li>시설물 77,536건을 담아 서버 없이 도는 전시 시연 빌드</li>
+          <li>Docker Compose 배포 한 벌 + 설치 설명서</li>
+        </ul>
+        <div class="tags"><span class="tag">Vue 3</span><span class="tag">Leaflet</span><span class="tag">FastAPI</span><span class="tag">PostGIS</span><span class="tag">Flutter</span><span class="tag">Docker</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2>만든 앱</h2>
+    <p class="sub">개인·팀으로 만든 앱들입니다.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="emoji">🎼</div>
+        <h3>Hoon's뷰어 (ScoreBook)</h3>
+        <div class="meta">개인 프로젝트 · Android 태블릿</div>
+        <p>서버 없이 기기 안에서 모든 것을 처리하는 안드로이드 태블릿용 악보 앱.</p>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">MVI</span></div>
+        <div class="links"><a href="https://github.com/RAEHOON/musicscore-app" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+      <article class="card">
+        <div class="emoji">🤖</div>
+        <h3>Maribot</h3>
+        <div class="meta">개인 프로젝트 · 2025.04 ~ 2025.12 · 기여 100%</div>
+        <p>학교가 올린 자료 안에서만 학생들의 질문에 답해 행정업무 부담을 덜어주는 채팅 안내 앱. 앱과 웹을 함께 개발했습니다.</p>
+        <div class="tags"><span class="tag">Android</span><span class="tag">MVVM</span><span class="tag">LiveData</span><span class="tag">LLM API</span></div>
+        <div class="links"><a href="https://youtu.be/1syqHJ1ityQ" target="_blank" rel="noopener">시연 영상 →</a></div>
+      </article>
+      <article class="card">
+        <div class="emoji">📚</div>
+        <h3>오늘 공부했니?</h3>
+        <div class="meta">해커톤 · 3인 팀장 · 2025.12 · 기여 40%</div>
+        <p>그날 공부한 것을 찍어 올려 기록하고, 그 달의 베스트·워스트를 실시간 랭킹으로 보는 앱. 24시간 안에 완성했고 서버를 맡았습니다.</p>
+        <div class="tags"><span class="tag">Android</span><span class="tag">서버 구축</span><span class="tag">Postman</span><span class="tag">GitHub 협업</span></div>
+        <div class="links"><a href="https://youtu.be/HI4Grrag9TQ" target="_blank" rel="noopener">시연 영상 →</a><a href="https://github.com/RAEHOON/Hackathon" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+      <article class="card">
+        <div class="emoji">🖥️</div>
+        <h3>Deskterior</h3>
+        <div class="meta">개인 프로젝트 · 2024.09 ~ 2025.03 · 기여 100%</div>
+        <p>데스크 인테리어를 공유하고, 제품 링크로 바로 검색까지 이어지는 SNS 앱. 서버부터 앱까지 혼자 만든 첫 프로젝트입니다.</p>
+        <div class="tags"><span class="tag">Android</span><span class="tag">서버 직접 구축</span><span class="tag">예외 처리</span></div>
+        <div class="links"><a href="https://youtu.be/oQnSh0XrUN4" target="_blank" rel="noopener">시연 영상 →</a><a href="https://github.com/RAEHOON/Deskterior" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">실무와 개인 프로젝트에서 직접 써 본 기술입니다.</p>
+    <dl class="skills">
+      <dt>언어</dt><dd>Kotlin, Java, Dart, Python, PHP</dd>
+      <dt>모바일</dt><dd>Flutter (Riverpod, go_router, Drift, Hive) · Android (Jetpack, Compose)</dd>
+      <dt>설계</dt><dd>MVVM, MVI, 모듈 분리 · 시퀀스 다이어그램</dd>
+      <dt>백엔드</dt><dd>FastAPI, PHP, JWT 인증, nginx, Docker Compose</dd>
+      <dt>데이터베이스</dt><dd>PostgreSQL + PostGIS, MySQL, MariaDB, SQLite (Room, Drift)</dd>
+      <dt>GIS · 지도</dt><dd>GeoServer (WMS/WFS, SLD), flutter_map, Leaflet, SHP, 좌표계 변환</dd>
+      <dt>장비 · 통신</dt><dd>RTK GNSS, BLE, Bluetooth Classic (SPP/RFCOMM), NMEA, NTRIP/RTCM</dd>
+      <dt>웹</dt><dd>Vue 3, Leaflet</dd>
+      <dt>품질</dt><dd>단위·회귀 테스트, 부하 테스트 도구 작성 (httpx/asyncio), 정적 분석</dd>
+      <dt>AI 도구</dt><dd>Claude Code, Gemini — 설계는 직접, 구현은 AI, 리뷰와 결함 탐색은 별도 세션으로 검증</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <h2>경력</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="timeline">
+      <div class="tl"><h3>(주)태영정보시스템 · 모바일 · GIS 개발</h3><div class="meta">2026.03 ~ 재직 중</div>
+        <ul><li>상하수도 시설물 관리 시스템 v1.0, 전자야장 V2 · 전자야장 노트 개발 주도</li><li>개발/운영 환경 분리, 릴리스 서명·배포 체계 구축</li></ul></div>
+      <div class="tl"><h3>단국대학교 경영학부 학사조교</h3><div class="meta">2022.09 ~ 2023.08</div></div>
+      <div class="tl"><h3>단국대학교 무역학과 학사조교</h3><div class="meta">2021.09 ~ 2022.08</div></div>
+      <div class="tl"><h3>스칼라 · 위너 · 고려 오페라단 객원단원</h3><div class="meta">2012.03 ~ 2020.02</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="color:var(--text)">Contact</h2>
+    <p>함께 일할 기회나 앱에 대한 문의는 편하게 연락 주세요.</p>
+    <div class="cta" style="margin-top:16px">
+      <a class="btn primary" href="mailto:danielhoonten@naver.com">danielhoonten@naver.com</a>
+      <a class="btn" href="https://github.com/RAEHOON" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://velog.io/@danielhoon/posts" target="_blank" rel="noopener">velog</a>
+    </div>
+    <p style="margin-top:40px">© 2026 한래훈 (RAEHOON)</p>
+  </div>
+</footer>
+
 </body>
 </html>
