@@ -191,7 +191,7 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
 .product ul li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--pc)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .tag{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--pc) 11%,#fff);color:color-mix(in srgb,var(--pc) 55%,#131a2b);border:1px solid color-mix(in srgb,var(--pc) 26%,#fff)}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .links a{font-size:.86rem;font-weight:800;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;transition:background .2s,transform .2s}
 .links a:hover{background:var(--pc);transform:translateY(-2px)}
 .rail{display:flex;align-items:center;gap:10px;margin:18px -22px 0;padding:7px 14px;border-radius:0 0 4px 4px;background:linear-gradient(#f4f6f5,#dfe5e3);border-top:1px solid var(--rule);color:var(--ink);font-family:var(--f-mono);font-size:.76rem;font-weight:700}
@@ -243,6 +243,29 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
 .chilled .pack{background:radial-gradient(70% 30% at 50% 94%,color-mix(in srgb,var(--pc) 30%,transparent),transparent 72%);height:186px;padding-top:14px;border-bottom:3px solid #b9c7cf;border-radius:0;margin-bottom:14px}
 .chilled .rail{margin:16px -18px 0}
 .chilled h3{font-size:1.1rem}
+/* 신상품(스토어 출시 앱) 넓은 카드 */
+.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:30px;align-items:center;padding:24px 28px 0;background:rgba(255,255,255,.93)}
+.featured .rail{grid-column:1/-1;margin:22px -28px 0}
+.feat-body{display:flex;flex-direction:column;min-width:0}
+.feat-head{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.app-icon{flex:none;width:76px;height:76px;border-radius:18px;box-shadow:0 12px 18px -10px rgba(19,26,43,.6)}
+.feat-kicker{display:inline-block;font-family:var(--f-mono);font-size:.76rem;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--pc);padding:1px 8px;border-radius:4px;margin-bottom:4px}
+.featured h3{font-size:1.7rem;line-height:1.2}
+.featured .meta{margin:4px 0 0}
+.feat-full{color:var(--mute);font-size:.86rem;overflow-wrap:anywhere}
+.featured ul b{font-weight:800;color:var(--ink)}
+.featured .tags{margin-top:0}
+.links a.store{display:inline-flex;align-items:center;gap:7px;background:var(--pc);padding:8px 16px 8px 13px;font-size:.92rem}
+.links a.store svg{width:15px;height:15px;fill:#fff}
+.links a.store:hover{background:var(--ink)}
+.feat-shots{display:flex;justify-content:center;align-items:center;padding:14px 0 6px;perspective:1200px}
+.feat-shots img{width:34%;max-width:200px;height:auto;border-radius:14px;box-shadow:0 24px 30px -18px rgba(19,26,43,.65),0 0 0 1px rgba(19,26,43,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat-shots img:nth-child(1){transform:translateX(16%) rotate(-7deg)}
+.feat-shots img:nth-child(2){position:relative;z-index:2;transform:scale(1.1)}
+.feat-shots img:nth-child(3){transform:translateX(-16%) rotate(7deg)}
+.featured:hover .feat-shots img:nth-child(1){transform:translateX(2%) rotate(-3deg)}
+.featured:hover .feat-shots img:nth-child(3){transform:translateX(-2%) rotate(3deg)}
+.featured .sticker{right:-8px;top:-16px;font-size:.8rem}
 
 /* 원재료명 및 함량 */
 .facts-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;align-items:start}
@@ -317,6 +340,10 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
   .pin{font-size:.74rem;padding:3px 9px 3px 3px;gap:5px}
   .pin i{display:none}
   .pin b{min-width:24px;height:24px;font-size:.8rem}
+  .featured{grid-template-columns:1fr;padding:20px 20px 0}
+  .featured .rail{margin:18px -20px 0}
+  .feat-shots{padding:22px 0 4px}
+  .feat-shots img{max-width:170px}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
@@ -339,6 +366,9 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
   .facts-title b{font-size:1.5rem}
   .till-keys{grid-template-columns:1fr}
   .sticker{right:-4px}
+  .featured h3{font-size:1.45rem}
+  .app-icon{width:64px;height:64px;border-radius:15px}
+  .featured .sticker{right:-6px;top:-30px;width:74px;height:74px;font-size:.7rem}
   .led-track span{font-size:.92rem}
 }
 
