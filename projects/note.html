@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전자야장 노트 · 오프라인 전자야장 | 한래훈 포트폴리오</title>
+<meta name="description" content="서버 없이 기기 안에서 모든 작업이 끝나는 상·하수도 시설물 현장조사용 전자야장. Flutter · Drift · BLE/SPP · NTRIP · Kotlin RFCOMM.">
+<meta property="og:title" content="전자야장 노트 · 오프라인 전자야장">
+<meta property="og:description" content="사내 현장 사용 중 · 운영 배포 v0.4.24 · 지오페스타 출품.">
+<meta property="og:url" content="https://raehoon.com/projects/note.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+</head>
+<body class="detail" style="--pc:#ff9a1f">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-a"><em>A</em>실무</a></li>
+    <li><a href="yajang-v2.html">전자야장 V2</a></li>
+    <li><a href="water.html">상하수도</a></li>
+    <li><a href="pine.html">재선충병</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-note">← 진열대로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">A-02 · 상품 상세정보</span>
+      <h1>오프라인 전자야장 「전자야장 노트」</h1>
+      <p class="d-lead">상·하수도 시설물(맨홀 · 관로 · 받이 · 펌프장 · 밸브) 현장조사용 전자야장입니다. <strong>서버 없이 기기 안에서 모든 작업</strong>이 끝나고, 인터넷은 라이선스 확인에만 씁니다. 사내 현장에서 사용 중이며, 현장 회의 피드백을 받아 계속 고도화하고 있습니다. 판매를 고려해 기능을 판매 단위로 나눠 설계했습니다.</p>
+      <div class="d-badges"><span class="d-badge hot">운영 배포 v0.4.24</span><span class="d-badge">지오페스타(KINTEX) 2026.11 출품</span><span class="d-badge">사내 현장 사용 중</span></div>
+      <dl class="facts-tbl">
+        <div><dt>기간</dt><dd>2026.09 ~ 진행 중</dd></div>
+        <div><dt>구분</dt><dd>사내 프로젝트</dd></div>
+        <div><dt>역할</dt><dd>2인 팀 · 개발 주도</dd></div>
+        <div><dt>기술</dt><dd>Flutter · Riverpod · Drift · flutter_map · BLE/SPP · NTRIP · Kotlin RFCOMM</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#arch">구조도</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#cases">문제 해결</a></li>
+      <li><a href="#numbers">수치 · 느낀 점</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="arch">
+      <h2>구조도</h2>
+      <figure class="diagram">
+<pre class="mermaid">
+flowchart TB
+  subgraph DEVICE["태블릿 / 폰 — 완전 오프라인"]
+    UI["화면"] --> REG["기능 레지스트리<br>판매 단위로 기능 on/off"]
+    REG --> GN["GNSS 모듈<br>V2에서 재사용"]
+    REG --> SV["측량 · 측설"]
+    REG --> EX["내보내기<br>CSV · SHP · 조서 PDF · ZIP"]
+    SV --> DB[("로컬 DB<br>Drift / SQLite")]
+    EX --> DB
+  end
+  LIC["라이선스 서버"]
+  REG -. "주기적 기기 인증" .-> LIC
+  ZIP["ZIP 파일<br>메신저 · 드라이브"] -. "다른 기기로 이어가기" .-> DB
+  CAM["사진기 역할 폰<br>라이선스 불필요"] -. "블루투스 RFCOMM<br>사진 1장씩" .-> SV
+</pre>
+      </figure>
+      <ul>
+        <li>모듈 간 의존은 한 방향, 화면 이동은 라우트 문자열로만 해서 기능을 빼거나 더해도 다른 모듈에 영향이 없게 했습니다.</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <ul>
+        <li>라이선스: 키 1개당 기기 1대, 주기적 확인, 이메일 인증으로 기기 이전, 관리자 차단·해제</li>
+        <li>프로젝트 생성: 지역 · 분야(하수 · 상수) · 차수를 고르면 지침서 템플릿으로 시설물 종류와 속성 항목 자동 생성. 이미 만든 프로젝트도 열 때 템플릿 변경(종류·속성·색)이 자동 반영</li>
+        <li>측점 등록: RTK Fix가 아니면 측량 잠금, 관측 중 안테나가 20cm 넘게 움직이면 무효 처리 후 재측정, 직전 측점 속성 이어받기, 「지난번과 같은 종류로 등록」 원탭 버튼</li>
+        <li>등록 시트에 시설물 단면도(SVG 7종)를 띄우고 말풍선을 눌러 값 입력 — 태블릿 가로·세로, 폰 화면마다 다른 배치</li>
+        <li>압송관로 2단계 측량(실시간 → 지반고)과 심도 자동 계산, 측점 속성 수정, 참조점(손 입력 · CSV 불러오기)</li>
+        <li>측설: 목표점까지 거리·방위 안내, 진동·소리, 정밀 과녁 화면, 지반고 등록은 과녁을 가리지 않는 한 줄 패널로</li>
+        <li>두 기기 블루투스 사진 전송: 측량 태블릿이 조서 화면을 열어 둔 동안만 사진기 역할 폰에서 찍은 한 장을 받음(RFCOMM, 라이선스 없는 폰도 사진기로 사용 가능)</li>
+        <li>지도: 배경지도 · 항공사진 · 흰 배경 전환, 두 점 거리 재기, 손으로 움직인 뒤 10초 후 안테나 따라가기 복귀, CAD식 인출선 라벨</li>
+        <li>NTRIP 연결점 관리: 캐스터 소스 목록을 받아 마운트포인트 선택</li>
+        <li>내보내기: 조서 PDF · 조서 엑셀(라이브러리 없이 OOXML 직접 생성) · CSV · SHP · 시설물 도면 DXF, 프로젝트별 반출 폴더, 사무실 최종 도면 레이어 규칙에 맞춤</li>
+        <li>ZIP 보관·복원과 「다른 기기로 이어가기」: 측점 번호와 성과 순번이 끊기지 않음, 메신저로 받은 ZIP을 바로 열기</li>
+        <li>가로·세로 모드, 폰 · 태블릿 · 폴더블 대응 — 좁은 화면 넘침을 위젯 테스트(폭 369 · 800)로 고정</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="cases">
+      <h2>문제 해결</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>수신기 연결 끊김과 보정 서버 "중복 사용" 오류</h3>
+          <p>연결 감시 타이머(4초 watchdog)가 정상 연결까지 끊고 재접속하면서 세션이 중복되던 것이 원인임을 규명해 해결했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>5Hz 상시 출력에 따른 부하</h3>
+          <p>보정 서버로 보내는 위치 전송 간격 조정(5초), 로그 축소, 묶음 캐시로 장시간 사용에도 버티도록 했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>라이선스 예외 상황</h3>
+          <p>인터넷 끊김, 차단, 기기 해제, 기기 이전을 실기기로 하나씩 재현해 검증했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>04</span>현장 회의 피드백 반영</h3>
+          <p>현장 2차 회의 녹취를 항목별로 정리해 관측 중 이동 감지, 측설 화면 단순화, 참조점, 조서 엑셀, 측점 속성 수정 등을 일주일 안에 반영했습니다. 초기에 「모든 종류 2단계 측량」으로 잡았던 해석을 현장 의견에 따라 「압송관로만 2단계」로 되돌리고, 이미 만든 프로젝트는 열 때 자동으로 맞춰지게 했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>05</span>사진 전송 통신 방식 선택</h3>
+          <p>태블릿이 폰 핫스팟으로 NTRIP 인터넷을 받는 현장 구성에서 Wi-Fi Direct · Nearby는 보정 연결을 끊을 수 있어, 인터넷을 건드리지 않는 블루투스 클래식 RFCOMM을 골랐습니다. 받는 쪽 서버를 Kotlin으로 직접 만들고, 두 기기 실측에서 사진 1장(약 350KB) 전송 3~5초를 확인했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>06</span>햇빛 아래 가독성</h3>
+          <p>종류 선택 색이 흰 배경 대비 2~3:1로 햇빛에서 사라지는 문제를, 모든 종류 색을 WCAG 대비 5:1 이상으로 다시 고르고 테스트로 고정해 해결했습니다. 사용자와 기기에서 확인하며 종류별 색 → 계열 색 4종 → 색 없는 굵은 글씨로 수렴했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>07</span>전체 기능 점검</h3>
+          <p>32비트 Android 9 태블릿에서 가상 안테나로 전 기능을 돌려 5건을 찾아 고쳤습니다(조서 대상이 아닌 종류 숨김, 삭제 확인 창, 수정 창에서 BACK 시 자판만 닫기 등).</p>
+        </article>
+        <article class="case">
+          <h3><span>08</span>전시장 대비</h3>
+          <p>박람회 직전 리뷰에서 라이선스 서버가 닿지 않아도 바로 잠기지 않는 유예 기간, 백그라운드 라이선스 확인 생략, 카메라 예외 처리, 측설 안내를 보강했습니다(v0.4.24). 전시용 빌드는 DEMO 상수일 때만 라이선스를 건너뛰고 오프라인 배경지도와 시연 프로젝트로 동작합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="d-sec" id="numbers">
+      <h2>수치 · 느낀 점</h2>
+      <div class="nums">
+        <div class="num"><b>34,000</b><span>Dart 코드 (줄)</span></div>
+        <div class="num"><b>309</b><span>테스트 통과</span></div>
+        <div class="num"><b>40</b><span>커밋 (전부 본인)</span></div>
+        <div class="num"><b>v0.4.24</b><span>운영 배포 · APK + 사용 설명서</span></div>
+      </div>
+      <h3>느낀 점</h3>
+      <p class="d-quote">V2를 만들 때 GNSS 모듈을 화면과 분리해 둔 덕분에, 서버가 없는 완전히 다른 제품에도 그대로 가져올 수 있었습니다. 개인 프로젝트에서 배운 역할 분리가 실무에서 개발 속도로 돌아온다는 것을 느꼈고, 판매를 전제로 기능을 단위별로 나누는 설계도 처음 경험할 수 있었습니다. 현장 회의에서 「사진은 결국 개인 폰으로 찍고 사무실에서 손으로 옮긴다」는 한마디를 듣고 두 기기 사진 전송을 만들면서, 기능은 요구사항 문서보다 현장의 불편에서 나온다는 것을 다시 확인했습니다.</p>
+      <p class="d-note">사내 프로젝트라 소스 코드와 실제 화면은 공개하지 않고, 구조와 제가 만든 것 위주로 정리했습니다.</p>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="yajang-v2.html"><small>← 이전 상품 · A-01</small><strong>전자야장 V2</strong></a>
+      <a class="r" href="water.html"><small>다음 상품 · A-03 →</small><strong>상하수도 시설물 관리 시스템</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/detail.js"></script>
+</body>
+</html>

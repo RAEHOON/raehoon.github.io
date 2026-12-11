@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상하수도 시설물 관리 시스템 · 웹 GIS + 태블릿 앱 | 한래훈 포트폴리오</title>
+<meta name="description" content="지자체 상·하수도 시설물을 관리하는 웹 GIS와 현장 태블릿 앱. Vue 3 · Leaflet · FastAPI · PostGIS · GeoServer · Flutter. 2026.12 계약 완료.">
+<meta property="og:title" content="상하수도 시설물 관리 시스템 · 웹 GIS + 태블릿 앱">
+<meta property="og:description" content="웹 · 백엔드 · 태블릿 앱 개발 주도. v1.0 완성, 2026.12 계약 완료.">
+<meta property="og:url" content="https://raehoon.com/projects/water.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+</head>
+<body class="detail" style="--pc:#16b3a6">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-a"><em>A</em>실무</a></li>
+    <li><a href="yajang-v2.html">전자야장 V2</a></li>
+    <li><a href="note.html">전자야장 노트</a></li>
+    <li><a href="pine.html">재선충병</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-water">← 진열대로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">A-03 · 상품 상세정보</span>
+      <h1>지자체 상하수도 시설물 관리 시스템 (웹 + 태블릿 앱)</h1>
+      <p class="d-lead">지자체 상수도·하수도 시설물을 사무실에서 조회·관리·승인하는 <strong>웹 GIS</strong>와, 현장에서 시설물 조회 · 작업요청 · 측점 등록을 하는 <strong>태블릿 앱</strong>입니다. 두 클라이언트가 백엔드 하나를 함께 씁니다. 입사 후 첫 실무 프로젝트로, 로그인 페이지 하나에서 시작해 5개월 만에 v1.0을 완성했고, 여기서 만든 백엔드·GNSS 코드가 「전자야장 V2」의 바탕이 됐습니다.</p>
+      <div class="d-badges"><span class="d-badge hot">2026.12 계약 완료</span><span class="d-badge">v1.0.0</span><span class="d-badge">지오페스타(KINTEX) 2026.11 출품</span></div>
+      <dl class="facts-tbl">
+        <div><dt>기간</dt><dd>2026.04 ~ 2026.09 (v1.0)<br>2026.12 계약 · 납품 대응</dd></div>
+        <div><dt>구분</dt><dd>사내 프로젝트</dd></div>
+        <div><dt>역할</dt><dd>2인 팀 · 개발 주도<br>웹 · 백엔드 · 태블릿 앱</dd></div>
+        <div><dt>기술</dt><dd>Vue 3 · Leaflet · FastAPI · PostGIS · GeoServer · Flutter · Docker Compose · nginx</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#arch">구조도</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#contract">계약 대응 (2026.12)</a></li>
+      <li><a href="#builder">SHP 빌더</a></li>
+      <li><a href="#cases">문제 해결</a></li>
+      <li><a href="#numbers">수치 · 느낀 점</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="arch">
+      <h2>구조도</h2>
+      <figure class="diagram">
+<pre class="mermaid">
+flowchart LR
+  WEB["사무실 웹<br>Vue 3 · Leaflet"] -- "JWT · httpOnly 쿠키" --> API["백엔드 API<br>FastAPI"]
+  TAB["현장 태블릿 앱<br>Flutter"] -- "JWT · Bearer" --> API
+  API --> DB[("기관별 GIS DB<br>PostGIS")]
+  API -- "프록시" --> GS["GeoServer"]
+  GS --> DB
+  LT["부하 테스트 도구<br>httpx · asyncio"] -. "로그인 → 지도 로드<br>시나리오 재현" .-> API
+  DEP["배포 한 벌<br>Docker Compose<br>DB · GeoServer · API · 웹"] -.- API
+</pre>
+      </figure>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <ul>
+        <li>레이어: GeoServer 스타일 규칙(SLD)을 읽어 세부분류 필터(CQL_FILTER)와 범례 아이콘(SVG)을 자동 생성, 점형 레이어는 줌 17부터 표시해 렌더링 부하 억제</li>
+        <li>행정구역 필터: 법정동 주소 검색 → 행정동 매핑(LATERAL JOIN), 레이어 검색 · 통계 · 내보내기, 수치지형도 · CAD 도면 프로젝트 지원</li>
+        <li>작업요청(민원): 수정·삭제 요청 → 관리자 검토 → 승인/반려 워크플로, 변경 전·후 비교, 요청 항목 클릭 시 해당 시설물로 이동·강조</li>
+        <li>공사 안내 등록·팝업, 연락처 마스킹, 날씨·미세먼지 위젯, 로드뷰</li>
+        <li>계정·권한: JWT(Access/Refresh)를 전체 API에 적용, 세션 타이머, 권한 매트릭스, 계정 생성 프리셋, 모바일 기기 등록·승인</li>
+        <li>지도 도구: 거리·면적 측정, 겹친 레이어 선택 칩, 그리기·캡처</li>
+        <li>태블릿 앱: 레이어 on/off · 속성 조회, 작업요청과 사진 첨부, 선·면 시설물 등록, RTK 즉시 측점 등록(수신기 2종 · 폴대 높이), GNSS 7단계 진단 화면과 기기 로그</li>
+        <li>배포 한 벌(2026.10): Docker Compose로 DB · GeoServer · 백엔드 · 웹을 스크립트 하나로 설치, 7단계 설치 설명서, 서버·인터넷 없이 도는 전시용 시연 빌드</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="contract">
+      <h2>계약 대응 (2026.12)</h2>
+      <p>계약이 확정된 뒤 납품 기준에 맞춰 보안과 데이터 열람 기능을 보강했습니다.</p>
+      <ul>
+        <li><strong>앱 보안</strong>: 관리자가 세션을 차단하면 앱에 즉시 반영, 화면 캡처 방지, 앱 잠금, 루팅 기기 차단, 로그아웃 시 기기 데이터 정리</li>
+        <li><strong>도로명주소 겹쳐 보기</strong>: 기관·프로젝트와 상관없이 같은 자료를 쓰도록 공용 레이어로 분리, 건물 · 급수전에 첨부된 PDF 열람</li>
+        <li><strong>상수/하수 통합 프로젝트</strong>: 레이어 목록을 상수도 · 하수도 섹션으로 나누고, 깨진 WMS 레이어가 지도 전체를 막지 않도록 보호</li>
+        <li>앱 아이콘과 세션 보안을 함께 정비</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="builder">
+      <h2>SHP 빌더 — 새 지역을 올리는 도구</h2>
+      <p>지자체마다 형식이 다른 SHP를 웹 GIS 레이어로 올리는 일을 사람 손에서 도구로 옮겼습니다. Python으로 만들고 단일 실행 파일로 배포해, 다른 PC에서도 Python 없이 실행됩니다.</p>
+      <ul>
+        <li>SHP 자동 검사 후 새 지역 생성, 서버 준비 점검과 「처음부터 하나씩」 가이드</li>
+        <li><strong>자동 분류 업로드</strong>: 이름 → 속성 → 값 → 기타미분류 순의 깔때기로 어떤 SHP든 레이어에 분류해 올림. 폴더째 끌어 놓기, 진행률(% · 용량 · 파일 수) 표시</li>
+        <li>CAD 도면 SHP(DWG 내보내기)는 도면층·블록 규칙으로 7개 레이어에 나눠 적재, 문자(주기)·지시선은 주석 레이어로</li>
+        <li>GeoServer 옮기기: 설정 묶음 내보내기 · 다른 GeoServer에 올리기 · 되돌리기</li>
+        <li><strong>서버 모드</strong>: 지자체 서버에 Docker로 올려 브라우저로 쓰는 업로드 전용 서비스(허브 계정 로그인)</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="cases">
+      <h2>문제 해결</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>동시 접속 부하 측정</h3>
+          <p>지도 한 화면이 타일 요청 126개를 만든다는 점을 기준으로, 로그인 → 지도 로드 시나리오의 부하 테스트 도구를 직접 작성했습니다. 동시 접속을 단계적으로 늘리며 에러율과 p95 응답시간을 측정하고, DB 연결과 지도 프록시 성능을 개선했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>스타일이 바뀌어도 코드 수정이 필요 없는 필터</h3>
+          <p>세부분류 목록과 범례를 하드코딩하지 않고 지도 서버의 스타일 규칙에서 읽어 오게 해, 스타일 변경이 화면에 자동 반영되게 했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>지도 좌표 이상값으로 인한 앱 크래시</h3>
+          <p>지도 라이브러리에서 좌표가 NaN · 무한대가 되는 예외를 전역에서 처리하고, 마지막 정상 위치로 복구하도록 했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>04</span>웹·앱 공통 에러코드 체계</h3>
+          <p>분류 · 기능 · 번호로 구성한 4자리 에러코드와 정의서를 만들어, 현장 문의가 오면 코드만으로 원인 위치를 찾을 수 있게 했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>05</span>상수 / 하수 데이터 격리</h3>
+          <p>상수도 사용자에게 하수도 레이어가 보이지 않도록 3단계로 방어했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>06</span>서버 없이 도는 전시 시연 빌드</h3>
+          <p>전시장 인터넷을 믿을 수 없어, 시 전역 배경지도·시설물 타일(131MB)과 시설물 77,536건을 앱에 넣고 API 응답을 가로채는 데모 인터셉터로 전 흐름이 서버 없이 돌게 했습니다. 줌 17을 넘으면 GeoServer 스타일(SLD)을 옮긴 규칙으로 앱이 직접 그려 확대해도 기호 크기가 유지됩니다. 스위치는 컴파일 상수 하나라 운영 APK에는 데모 코드가 한 줄도 들어가지 않습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>07</span>접속 정보 분리와 성능</h3>
+          <p>소스에 박혀 있던 DB 비밀번호를 환경변수로 옮기고 접속 정보 읽기를 한 모듈로 통일했습니다. DB 연결 처리와 지도 서버 프록시를 개선해 부하 테스트 결과를 반영했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>08</span>박람회장 망 대비와 시연 코드 정리</h3>
+          <p>지도에서 토큰을 만료 전에 미리 갱신하고 요청을 나눠 보내게 했습니다. 박람회가 끝난 뒤에는 전시용 임시 코드(기관명 숨김 · 영상지도 고정 · 첫 위치)를 모두 걷어 내 운영 코드에 남기지 않았습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>09</span>사람이 하던 SHP 분류를 자동으로</h3>
+          <p>지자체마다 다른 파일명·속성 규칙을 사람이 분석한 규칙(관경 파싱 · 개폐 코드 · 기호선 · 문자 분류명 · CAD 점 크기 · 라벨 공간 결합)으로 옮겨 자동 분류로 바꿨습니다. 사람 분석 결과와 기관 단위로 비교해 검증했고, 못 맞춘 값은 버리지 않고 원래 도면층·블록 이름을 분류로 남깁니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="d-sec" id="numbers">
+      <h2>수치 · 느낀 점</h2>
+      <div class="nums">
+        <div class="num"><b>8,700</b><span>웹 JS (줄)</span></div>
+        <div class="num"><b>4,100</b><span>백엔드 Python (줄)</span></div>
+        <div class="num"><b>14,900</b><span>앱 Dart (줄)</span></div>
+        <div class="num"><b>137</b><span>커밋 · 웹 79 · 앱 34 · SHP 빌더 24</span></div>
+      </div>
+      <p class="d-note">웹·앱 통합 매뉴얼 · 코드 분석 보고서 · 에러코드 정의서 · 설치 설명서를 함께 작성했습니다.</p>
+      <h3>느낀 점</h3>
+      <p class="d-quote">처음으로 웹과 앱을 하나의 백엔드에 붙이면서, 같은 기능이라도 클라이언트마다 인증 방식과 예외 처리가 달라야 한다는 것을 배웠습니다. 또한 부하 테스트 도구를 직접 만들면서, 성능을 감이 아닌 숫자로 판단하는 습관을 갖게 되었습니다.</p>
+      <p class="d-note">사내 프로젝트라 소스 코드와 실제 화면은 공개하지 않고, 구조와 제가 만든 것 위주로 정리했습니다.</p>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="note.html"><small>← 이전 상품 · A-02</small><strong>전자야장 노트</strong></a>
+      <a class="r" href="pine.html"><small>다음 상품 · A-04 →</small><strong>소나무재선충병 통합관제시스템</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/detail.js"></script>
+</body>
+</html>
