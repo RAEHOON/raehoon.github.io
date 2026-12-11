@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소나무재선충병 통합관제시스템 · 드론 정사영상 웹 GIS | 한래훈 포트폴리오</title>
+<meta name="description" content="드론 정사영상 위에서 감염목 · 방제구역 · 방제 이력을 관리하는 지자체용 웹 GIS. Leaflet · Python 영상·공간 처리. 2027년 판매 확정.">
+<meta property="og:title" content="소나무재선충병 통합관제시스템 · 드론 정사영상 웹 GIS">
+<meta property="og:description" content="명세서 · 화면설계서부터 시연 화면까지. 2027년 판매 확정.">
+<meta property="og:url" content="https://raehoon.com/projects/pine.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+</head>
+<body class="detail" style="--pc:#2e9e5b">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-a"><em>A</em>실무</a></li>
+    <li><a href="yajang-v2.html">전자야장 V2</a></li>
+    <li><a href="note.html">전자야장 노트</a></li>
+    <li><a href="water.html">상하수도</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-pine">← 진열대로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">A-04 · 상품 상세정보</span>
+      <h1>소나무재선충병 통합관제시스템 (웹 GIS)</h1>
+      <p class="d-lead">드론으로 찍은 정사영상 위에서 소나무재선충병 <strong>감염목 · 방제구역 · 방제 이력</strong>을 관리하는 지자체용 웹 GIS 관제 화면입니다. 프로그램 명세서와 화면 설계서를 먼저 작성하고, 그 설계대로 시연 화면을 만들었습니다.</p>
+      <div class="d-badges"><span class="d-badge hot">2027년 판매 확정</span><span class="d-badge">명세서 · 화면설계서 v0.1</span></div>
+      <dl class="facts-tbl">
+        <div><dt>기간</dt><dd>2026.11 ~ 진행 중</dd></div>
+        <div><dt>구분</dt><dd>사내 프로젝트</dd></div>
+        <div><dt>역할</dt><dd>기획 문서 · 웹 GIS 화면 · 데이터 처리 개발</dd></div>
+        <div><dt>기술</dt><dd>Leaflet · proj4 (EPSG:5186) · Python(numpy · OpenCV · Pillow · shapely · pyproj) · WebP 타일</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#arch">구조도</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#cases">문제 해결</a></li>
+      <li><a href="#numbers">수치</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="arch">
+      <h2>구조도</h2>
+      <figure class="diagram">
+<pre class="mermaid">
+flowchart LR
+  TIF["드론 정사영상 원본<br>GeoTIFF 9.4GB · 3.4cm"] --> TILE["Python 타일 생성<br>WebP z0~7"]
+  SRC["감염목 조사 원본<br>14,351본"] --> DATA["Python 데이터 처리<br>지적 · 방제구역 · 격자"]
+  VW["V-World<br>행정경계 · 배경지도"] --> DATA
+  TILE --> WEB["관제 웹<br>Leaflet · 정적 사이트"]
+  DATA --> WEB
+  IMG["회차별 합성 영상<br>미탐지 수목 · 벌채지 복원"] --> WEB
+</pre>
+      </figure>
+      <ul>
+        <li>빌드 과정 없는 정적 사이트로 만들어, 폴더를 웹 서버에 올리기만 하면 시연할 수 있습니다. 라이브러리·글꼴을 함께 넣어 외부 CDN 없이도 동작합니다.</li>
+        <li>영상 타일과 화면 데이터는 Python 스크립트로 원본에서 다시 만들 수 있게 남겼습니다.</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <ul>
+        <li>드론 정사영상 · 위성영상 · 일반지도 · 지적 경계 레이어, 100m · 50m 격자</li>
+        <li>감염목 조회와 통계, 촬영 회차 목록 · 신규 회차 등록</li>
+        <li>회차별 영상 비교: 좌·우 회차를 각각 골라 드론 정사영상을 나란히 비교</li>
+        <li>방제구역(인접 지적 묶음) · 방제 구분 지정 · 담당자 배정 · 방제 이력, 구역별 작업관리 목록에서 해당 구역으로 이동하고 외곽선 강조</li>
+        <li>방제이력 엑셀 출력</li>
+        <li>EPSG:5186 평면 좌표계 지도 위의 거리 · 면적 측정, 그리기 · 지우개 도구</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="cases">
+      <h2>문제 해결</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>9.4GB 원본 영상을 웹에서</h3>
+          <p>원본 GeoTIFF를 직접 WebP 타일(z0~7, z7 = 원본 해상도 3.4cm)로 잘라 브라우저에서 바로 볼 수 있게 했고, 촬영 범위 밖 빈 타일은 잘라 내 용량을 줄였습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>회차별 변화를 한눈에</h3>
+          <p>1·2회차 당시 탐지되지 않은 수목은 녹색으로, 벌목이 끝난 구역은 같은 영상 속 실제 벌채지 질감으로 합성해 회차별 영상을 만들었습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>현실적인 방제구역</h3>
+          <p>인접 지적을 묶어 방제구역을 만든 뒤, 감염목이 없거나 필지 대부분에 소나무가 없는 필지는 빼고 격자를 다시 계산했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>04</span>배포 후 예전 화면이 남는 문제</h3>
+          <p>index.html은 매번 새로 확인하고 js·css·타일은 길게 캐시하되, 버전 번호로 캐시를 풀도록 배포 규칙을 정했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="d-sec" id="numbers">
+      <h2>수치</h2>
+      <div class="nums">
+        <div class="num"><b>14,351</b><span>감염목 (본)</span></div>
+        <div class="num"><b>3.4cm</b><span>정사영상 원본 해상도</span></div>
+        <div class="num"><b>z0~7</b><span>WebP 영상 타일</span></div>
+        <div class="num"><b>v0.1</b><span>프로그램 명세서 · 화면 설계서</span></div>
+      </div>
+      <p class="d-note">사내 프로젝트라 소스 코드와 실제 화면은 공개하지 않고, 구조와 제가 만든 것 위주로 정리했습니다.</p>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="water.html"><small>← 이전 상품 · A-03</small><strong>상하수도 시설물 관리 시스템</strong></a>
+      <a class="r" href="yajang-v2.html"><small>다음 상품 · A-01 →</small><strong>전자야장 V2</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script type="module" src="../assets/detail.js"></script>
+</body>
+</html>
