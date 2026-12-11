@@ -86,7 +86,7 @@ function start() {
   const pave = new THREE.MeshStandardMaterial({ map: gridTex('#353f61', '#2b3452'), roughness: 0.95 });
   pave.map.repeat.set(8.7, 7);
   box(world, 17.4, 0.08, 14, [M(0x2b3452), M(0x2b3452), pave, M(0x2b3452), M(0x2b3452), M(0x2b3452)], 0, -0.02, 0);
-  box(world, 17.4, 0.1, 0.45, 0x55618a, 0, -0.01, 6.78);
+  box(world, 17.36, 0.1, 0.45, 0x55618a, 0, -0.01, 6.78);
   for (let i = 0; i < 5; i++) box(world, 1.1, 0.012, 0.5, 0x6d7aa6, -6.6 + i * 3.3, 0.026, 6.1, false);
 
   const store = new THREE.Group(); store.position.set(0, 0.02, -1.3); world.add(store);
@@ -95,10 +95,11 @@ function start() {
 
   const floorMat = new THREE.MeshStandardMaterial({ map: gridTex('#f1f4f4', '#d9e0df'), roughness: 0.7 });
   floorMat.map.repeat.set(10, 7);
-  box(store, 10.6, 0.1, 7.4, [M(0xd9e0df), M(0xd9e0df), floorMat, M(0xd9e0df), M(0xd9e0df), M(0xd9e0df)], 0, 0.05, 0);
+  // 바닥과 벽은 서로 맞닿기만 하고 같은 평면에 겹치지 않게 치수를 잡는다 (겹치면 그 면이 떨려 보인다)
+  box(store, 10.2, 0.1, 7.36, [M(0xd9e0df), M(0xd9e0df), floorMat, M(0xd9e0df), M(0xd9e0df), M(0xd9e0df)], 0, 0.05, 0);
 
   /* ───────── 벽 ───────── */
-  box(store, 10.6, WH, 0.2, C.wall, 0, WH / 2, -3.6);
+  box(store, 10.2, WH - 0.012, 0.2, C.wall, 0, (WH - 0.012) / 2, -3.6);
   box(store, 0.2, WH, 7.4, C.wall, -5.2, WH / 2, 0);
   box(store, 10.2, 0.3, 0.03, C.mint, 0, 2.95, -3.485, false);
   box(store, 0.03, 0.3, 7.0, C.mint, -5.085, 2.95, 0, false);
@@ -108,18 +109,20 @@ function start() {
 
   const frontG = new THREE.Group(); frontG.position.set(0, 0, 3.6); store.add(frontG);
   const glass = new THREE.MeshStandardMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.16, roughness: 0.1, metalness: 0.2, depthWrite: false });
-  box(frontG, 5.9, 0.45, 0.2, C.wall, -2.25, 0.225, 0);
-  box(frontG, 2.3, 0.45, 0.2, C.wall, 4.05, 0.225, 0);
-  box(frontG, 10.6, 0.7, 0.2, C.wall, 0, 2.85, 0);
-  box(frontG, 5.9, 2.05, 0.04, glass, -2.25, 1.475, 0, false);
-  box(frontG, 2.3, 2.05, 0.04, glass, 4.05, 1.475, 0, false);
+  // 앞벽은 옆벽 끝면보다 1cm 안쪽에 둔다 (면이 이어 붙은 자리에 실금이 보이지 않게)
+  box(frontG, 5.8, 0.45, 0.19, C.wall, -2.2, 0.225, -0.005);
+  box(frontG, 2.2, 0.45, 0.19, C.wall, 4.0, 0.225, -0.005);
+  box(frontG, 10.2, 0.7, 0.19, C.wall, 0, 2.85, -0.005);
+  box(frontG, 5.9, 2.05, 0.04, glass, -2.25, 1.475, 0, false).renderOrder = 5;
+  box(frontG, 2.3, 2.05, 0.04, glass, 4.05, 1.475, 0, false).renderOrder = 5;
   box(frontG, 5.9, 0.16, 0.05, C.mint, -2.25, 1.0, 0.01, false);
   box(frontG, 2.3, 0.16, 0.05, C.mint, 4.05, 1.0, 0.01, false);
-  for (const x of [-5.15, -3.68, -2.21, -0.74, 0.7, 2.9, 4.03, 5.15]) box(frontG, 0.1, 2.05, 0.16, C.frame, x, 1.475, 0);
+  // 양 끝 기둥은 옆벽 안쪽 면(±5.1)과 같은 평면에 놓이면 면이 겹쳐 깜빡이므로 조금 안으로 들인다
+  for (const x of [-5.04, -3.68, -2.21, -0.74, 0.7, 2.9, 4.03, 5.04]) box(frontG, 0.1, 2.05, 0.16, C.frame, x, 1.475, 0);
   const doors = [];
   for (const side of [-1, 1]) {
     const d = new THREE.Group(); d.position.set(1.8 + side * 0.55, 0, 0.1); frontG.add(d);
-    box(d, 1.08, 2.36, 0.04, glass, 0, 1.3, 0, false);
+    box(d, 1.08, 2.36, 0.04, glass, 0, 1.3, 0, false).renderOrder = 5;
     box(d, 1.08, 0.1, 0.07, C.frame, 0, 0.17, 0);
     box(d, 1.08, 0.1, 0.07, C.frame, 0, 2.44, 0);
     box(d, 0.07, 2.36, 0.07, C.frame, -side * 0.5, 1.3, 0);
@@ -161,7 +164,8 @@ function start() {
   }
   const signFace = RM(0xffffff, { map: signTex, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.85 });
   const signSide = RM(0x0fae8d);
-  box(roofG, 11, 0.95, 0.3, [signSide, signSide, signSide, signSide, signFace, signSide], 0, 3.0, 3.87);
+  // 간판은 지붕 판보다 조금 넓게 (옆면이 같은 평면에 겹치지 않게)
+  box(roofG, 11.08, 0.95, 0.3, [signSide, signSide, signSide, signSide, signFace, signSide], 0, 3.0, 3.87);
 
   const glowTex = canvasTex(128, 128, (g) => {
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -169,13 +173,13 @@ function start() {
     g.fillStyle = r; g.fillRect(0, 0, 128, 128);
   });
   const signGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x38f0c8, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
-  signGlow.scale.set(15, 4.2, 1); signGlow.position.set(0, 3.1, 4.3); roofG.add(signGlow);
+  signGlow.scale.set(15, 4.2, 1); signGlow.position.set(0, 3.1, 4.3); signGlow.renderOrder = 10; roofG.add(signGlow);
 
   /* ───────── B 냉장고 (만든 앱 4종) ───────── */
   const appCols = [0x2f7cf6, 0x7a5cff, 0x1fae6b, 0xf0569b];
   box(store, 5.8, 2.5, 0.5, C.navy, -2.05, FY + 1.25, -3.2);
-  box(store, 5.8, 0.3, 0.95, 0x151a2c, -2.05, FY + 2.35, -2.98);
-  box(store, 5.8, 0.2, 0.95, 0x151a2c, -2.05, FY + 0.1, -2.98);
+  box(store, 5.84, 0.3, 0.95, 0x151a2c, -2.05, FY + 2.36, -2.98);
+  box(store, 5.84, 0.2, 0.95, 0x151a2c, -2.05, FY + 0.1, -2.98);
   box(store, 5.6, 0.07, 0.03, glowMat(0x8fd8ff, 2.2), -2.05, FY + 2.26, -2.495, false);
   for (let b = 0; b <= 4; b++) box(store, 0.08, 2.0, 0.42, 0x151a2c, -4.95 + b * 1.45, FY + 1.2, -2.74);
   for (let b = 0; b < 4; b++) {
@@ -249,7 +253,7 @@ function start() {
   cyl(clerk, 0.09, 0.09, 0.52, 0x27304d, -0.12, 0.26, 0, 10);
   cyl(clerk, 0.09, 0.09, 0.52, 0x27304d, 0.12, 0.26, 0, 10);
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.44, 6, 16), shirt); torso.position.y = 0.98; torso.castShadow = true; clerk.add(torso);
-  box(clerk, 0.44, 0.56, 0.1, C.mint, 0, 0.92, 0.23);
+  box(clerk, 0.44, 0.56, 0.1, C.mint, 0, 0.92, 0.245);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 18), skin); head.position.y = 1.64; head.castShadow = true; clerk.add(head);
   const hair = new THREE.Mesh(new THREE.SphereGeometry(0.275, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), dark); hair.position.set(0, 1.66, -0.02); hair.rotation.x = -0.25; clerk.add(hair);
   cyl(clerk, 0.27, 0.28, 0.09, C.mint, 0, 1.86, 0, 20);
@@ -314,7 +318,7 @@ function start() {
 
   // 아이스크림 냉동고
   box(world, 1.7, 0.8, 0.8, C.white, -3.3, 0.42, 2.82);
-  box(world, 1.7, 0.16, 0.82, C.mint, -3.3, 0.3, 2.82, false);
+  box(world, 1.72, 0.16, 0.82, C.mint, -3.3, 0.3, 2.82, false);
   box(world, 1.56, 0.04, 0.66, glowMat(0xbfeaff, 0.5), -3.3, 0.83, 2.82, false);
   // 입간판
   for (const s of [-1, 1]) { const b = box(world, 0.7, 1.0, 0.05, C.yellow, 4.2, 0.5, 3.75 + s * 0.16); b.rotation.x = -s * 0.3; }
@@ -333,7 +337,7 @@ function start() {
   box(world, 1.2, 0.08, 0.08, 0x2a3350, 7.05, 4.46, 5.0);
   box(world, 0.6, 0.1, 0.3, glowMat(0xffe2a8, 2.4), 6.6, 4.38, 5.0, false);
   const lampGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd28a, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }));
-  lampGlow.scale.set(3.4, 3.4, 1); lampGlow.position.set(6.6, 4.3, 5.0); world.add(lampGlow);
+  lampGlow.scale.set(3.4, 3.4, 1); lampGlow.position.set(6.6, 4.3, 5.0); lampGlow.renderOrder = 10; world.add(lampGlow);
   const lamp = new THREE.PointLight(0xffd9a0, 26, 13, 2); lamp.position.set(6.6, 4.0, 5.0); world.add(lamp);
 
   // 유리창에서 새어 나오는 빛
@@ -343,7 +347,7 @@ function start() {
     g.fillStyle = r; g.fillRect(0, 0, 64, 64);
   });
   const spill = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 3.6), new THREE.MeshBasicMaterial({ map: spillTex, color: 0xcfeeff, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
-  spill.rotation.x = -Math.PI / 2; spill.position.set(0, 0.035, 4.2); world.add(spill);
+  spill.rotation.x = -Math.PI / 2; spill.position.set(0, 0.035, 4.2); spill.renderOrder = 4; world.add(spill);
 
   /* ───────── 조명 ───────── */
   const hemi = new THREE.HemisphereLight(0xa9bcff, 0x1a2038, 1.0); scene.add(hemi);
@@ -418,6 +422,8 @@ function start() {
     target.lerpVectors(T0, T1, e);
     camera.position.set(target.x + dist * Math.sin(az) * Math.cos(el), target.y + dist * Math.sin(el), target.z + dist * Math.cos(az) * Math.cos(el));
     camera.lookAt(target);
+    // 깊이 정밀도를 매장 주변에 모은다 (얇게 겹친 면이 떨리지 않게)
+    camera.near = Math.max(1, dist - 26); camera.far = dist + 40;
     camera.setViewOffset(W, H, -(cx - 0.5) * W, -(cy - 0.5) * H, W, H);
     camera.updateMatrixWorld();
 
@@ -426,10 +432,8 @@ function start() {
     roofG.visible = r < 0.995;
     if (roofG.visible) {
       roofG.position.y = r * 4.5;
-      const flick = calm ? 1 : (Math.sin(t * 31) > 0.985 ? 0.75 : 1);
       for (const m of roofMats) { m.opacity = 1 - r; m.depthWrite = r < 0.05; }
-      signFace.emissiveIntensity = 0.85 * flick;
-      signGlow.material.opacity = 0.32 * (1 - r) * flick;
+      signGlow.material.opacity = 0.32 * (1 - r);
       roofSlab.castShadow = r < 0.3;
     }
     const s = smooth(p, 0.26, 0.6);
@@ -437,7 +441,8 @@ function start() {
     spill.material.opacity = 0.4 * (1 - s);
 
     // 자동문
-    const idle = calm ? 0 : smooth(Math.sin(t * 0.7), 0.55, 0.9);
+    // 가만히 있을 때는 20초쯤에 한 번만 천천히 열렸다 닫힌다
+    const idle = calm ? 0 : smooth(Math.sin(t * 0.3), 0.82, 0.97);
     const open = Math.max(idle, smooth(p, 0.01, 0.12));
     for (const d of doors) d.g.position.x = 1.8 + d.side * (0.55 + open * 1.02);
 
