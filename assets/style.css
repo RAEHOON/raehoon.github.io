@@ -397,3 +397,31 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
 .printer{left:2px;right:2px}
 
 @media (min-width:900px) and (max-height:800px){.scroll-hint{display:none}}
+
+/* 떠 있는 연락하기 버튼 (모든 페이지 공통, assets/contact.js) */
+.fab-contact{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:var(--f-body);transition:opacity .25s,transform .25s,visibility .25s}
+.fab-contact.is-away{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+.intro .fab-contact{animation:fabIn .4s 2s both}
+@keyframes fabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fab-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 14px;border:0;border-radius:999px;background:var(--mint);color:#04261f;font:800 .92rem/1 var(--f-body);letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 0 var(--mint-ink),0 14px 22px -10px rgba(8,12,28,.55);transition:transform .12s,box-shadow .12s,background .2s}
+.fab-btn:hover{background:#2ad9b3}
+.fab-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mint-ink),0 8px 14px -10px rgba(8,12,28,.55)}
+.fab-btn:focus-visible,.fab-card :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.fab-card{position:relative;width:min(300px,calc(100vw - 32px));padding:18px 18px 14px;border-radius:18px;background:linear-gradient(180deg,#1b2238,#11172a);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 26px 40px -18px rgba(8,12,28,.8);animation:fabPop .22s cubic-bezier(.2,.7,.2,1)}
+.fab-card[hidden]{display:none}
+@keyframes fabPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.fab-eyebrow{font:700 .7rem/1 var(--f-mono);letter-spacing:.16em;color:var(--mint)}
+.fab-title{margin-top:8px;font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
+.fab-email{margin-top:10px;padding:11px 12px;border-radius:10px;background:linear-gradient(180deg,#d9fbf2,#bff3e6);color:#04261f;font:700 .92rem/1.35 var(--f-mono);text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.fab-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fab-copy,.fab-mail{display:grid;place-items:center;min-height:44px;padding:0 10px;border:0;border-radius:12px;font:800 .9rem/1 var(--f-body);cursor:pointer;text-align:center;transition:transform .12s,box-shadow .12s,background .2s}
+.fab-copy{background:var(--mint);color:#04261f;box-shadow:0 4px 0 var(--mint-ink)}
+.fab-copy:hover{background:#2ad9b3}
+.fab-mail{background:#262e49;color:#fff;box-shadow:0 4px 0 #0a0e1a}
+.fab-mail:hover{background:#303a5c}
+.fab-copy:active,.fab-mail:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0e1a}
+.fab-status{min-height:1.2em;margin-top:10px;font-size:.78rem;color:#9fb0d0;text-align:center}
+.fab-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#9fb0d0;font-size:1.3rem;line-height:1;cursor:pointer}
+.fab-close:hover{background:rgba(255,255,255,.08);color:#fff}
+@media (prefers-reduced-motion:reduce){.fab-contact,.fab-card,.intro .fab-contact{animation:none;transition:none}}
+@media print{.fab-contact{display:none}}
