@@ -35,7 +35,7 @@
         : /youtu\.?be/.test(a.hostname) ? 'video' : 'site';
       window.gtag('event', 'app_link_click', { item_name: item, link_type: kind, link_text: label, link_url: a.href });
     } else if (/^mailto:/i.test(href)) {
-      window.gtag('event', 'contact_click', { link_type: 'email' });
+      window.gtag('event', 'contact_click', { link_type: 'email', link_location: a.closest('.fab-contact') ? 'floating_button' : 'page' });
     }
   }, true);
 })();
