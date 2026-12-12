@@ -1,8 +1,8 @@
 // Google Analytics 4: 방문 통계 + 클릭 이벤트
 // 측정 ID(G-로 시작)를 아래 한 곳에만 넣으면 모든 페이지에 적용됩니다.
 (function () {
-  var GA_ID = 'G-XXXXXXXXXX';
-  if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+  var GA_ID = 'G-XYNL3CZBTT';
+  if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID)) return;
   // 로컬 미리보기는 통계에서 제외
   if (!/(^|\.)raehoon\.com$/.test(location.hostname)) return;
 
