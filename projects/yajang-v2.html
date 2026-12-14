@@ -67,30 +67,14 @@
       <figure class="diagram">
 <pre class="mermaid">
 flowchart LR
-  subgraph FIELD["현장"]
-    RCV["RTK GNSS 수신기"]
-    APP["태블릿 앱<br>Flutter · Riverpod · MVVM"]
-  end
-  VRS["VRS 보정 서버<br>NTRIP"]
-  ADMIN["관리 웹<br>Vue · 계정·기기 승인"]
-  API["백엔드 API<br>FastAPI · JWT"]
-  HUB[("허브 DB<br>계정 · 기기 · 기관")]
-  GIS[("기관별 GIS DB<br>PostGIS")]
-  GS["GeoServer<br>WMS / WFS"]
-  RCV -- "NMEA 위치<br>BLE / SPP" --> APP
-  VRS -- "RTCM 보정" --> APP
-  APP -- "보정 데이터 전달" --> RCV
-  APP -- "HTTPS" --> API
-  ADMIN -- "HTTPS" --> API
-  API --> HUB
-  API -- "기관별 동적 연결" --> GIS
-  API -- "프록시 · 권한 검사" --> GS
-  GS --> GIS
+  RCV["RTK GNSS 수신기"] -- "위치 · 보정" --> APP["태블릿 앱<br>Flutter"]
+  APP --> API["백엔드 API<br>FastAPI"]
+  ADMIN["관리 웹<br>Vue"] --> API
+  API --> GIS[("GIS 서버 · DB<br>GeoServer · PostGIS")]
 </pre>
       </figure>
       <ul>
-        <li><strong>멀티테넌트</strong>: 허브 DB에 기관 정보를 두고, 요청마다 해당 기관의 GIS DB로 동적 연결합니다. 기관이 늘어도 코드 수정 없이 등록만으로 확장됩니다.</li>
-        <li><strong>GeoServer 비공개</strong>: 지도 서버는 외부에 노출하지 않고, 백엔드 프록시를 거치며 권한·허용 요청 범위를 검사합니다.</li>
+        <li>태블릿 앱과 관리 웹이 하나의 백엔드를 함께 쓰고, 여러 기관을 한 서버에서 운영할 수 있도록 설계했습니다.</li>
       </ul>
     </section>
 
@@ -98,14 +82,14 @@ flowchart LR
       <h2>주요 기능</h2>
       <ul>
         <li>기관·프로젝트별 시설물 / CAD 도면 / 수치지형도 레이어 열람, 스타일(SLD)을 파싱해 세부분류를 칩으로 표시</li>
-        <li>RTK 측량: 수신기 2종 지원(제조사 SDK 연동형 · NMEA 표준형), VRS 보정, 정표고 계산(국가 지오이드 모델 · 폴대 높이 보정 · 현장 캘리브레이션 · 기준점 라이브러리)</li>
+        <li>RTK 측량: GNSS 수신기 연동, VRS 보정, 정표고 계산(국가 지오이드 모델 · 폴대 높이 보정)</li>
         <li>측점 즉시 등록과 「내 작업물」: 원본은 건드리지 않고 작업물만 생성·수정·삭제, 수정 이력 · 휴지통 · 되돌리기</li>
         <li>선·면 실측과 그리기, 선 분리·자르기, 지거 측량(건물 모서리 기준 직각 좌표)</li>
-        <li>성과심사 대응: 측점당 26개 항목, 관측 요건(5초 · 5회) 검사, 누락 항목 표시</li>
+        <li>성과심사 대응: 관측 요건 검사, 누락 항목 표시</li>
         <li>내보내기: 납품 양식 SHP, CSV, 야장 PDF, 범위 지정 내보내기</li>
-        <li>작업요청 승인 흐름, 사진 첨부, 기기 승인제 로그인, 생체인증</li>
-        <li>국가 표준 지형지물 기호를 공통 스타일로 통일 (점형 36종 · 선형 13종 · 공통 스타일 136개)</li>
-        <li>신규 기관 구축 자동화 도구: SHP 적재 → 등록 → 발행 → 스타일 → 검증을 명령 한 번으로 (Python, GUI 실행 파일 + 절차서)</li>
+        <li>작업요청 승인 흐름, 사진 첨부, 생체인증 로그인</li>
+        <li>국가 표준 지형지물 기호를 공통 스타일로 통일</li>
+        <li>신규 기관 구축 작업을 자동화하는 도구 제작 (Python)</li>
       </ul>
     </section>
 
@@ -114,14 +98,10 @@ flowchart LR
       <figure class="diagram">
 <pre class="mermaid">
 flowchart LR
-  N["수신기 NMEA"] --> C{"지오이드고 값<br>정상 여부 판별"}
-  C -- "정상" --> H["타원체고 산출"]
-  C -- "0으로 수신" --> X["해발고 자리의 값을<br>타원체고로 환산"]
-  X --> H
+  N["수신기 위치 데이터"] --> H["타원체고 산출<br>이상값 판별 · 환산"]
   H --> G["국가 지오이드 모델 적용"]
-  G --> P["폴대 높이 보정"]
-  P --> K["현장 캘리브레이션"]
-  K --> R["정표고 · 범위 검사 후 측점 저장"]
+  G --> P["폴대 높이 등 보정"]
+  P --> R["정표고 저장"]
 </pre>
       </figure>
     </section>
@@ -146,29 +126,30 @@ flowchart LR
         </article>
         <article class="case">
           <h3><span>03</span>배포 후에도 옛 코드가 응답하던 문제</h3>
-          <p>서버 재시작 후에도 이전 동작이 나타나 추적한 결과, Windows 환경에서 마스터 프로세스 종료 후에도 워커 프로세스가 살아남아 옛 코드로 응답하고 있었습니다. 재시작 스크립트가 워커까지 정리하도록 고쳤습니다.</p>
+          <p>서버 재시작 후에도 이전 동작이 나타나 추적한 결과, 마스터 프로세스 종료 후에도 워커 프로세스가 살아남아 옛 코드로 응답하고 있었습니다. 재시작 스크립트가 워커까지 정리하도록 고쳤습니다.</p>
         </article>
         <article class="case">
           <h3><span>04</span>전체 코드 점검과 보안 강화</h3>
           <ul>
             <li>코드를 8개 영역으로 나눠 병렬 점검하고, 지적 약 90건 중 <strong>실제 결함만 선별</strong>해 수정했습니다.</li>
-            <li>백엔드 11건 강화: 지도 서버 프록시 허용 범위 제한, 업로드 파일 형식 검증, 입력 검증, 기기 승인 우회 차단, 토큰 폐기, 동시 요청 시 ID 채번 경쟁 해소 등</li>
+            <li>백엔드: 입력·업로드 검증과 인증 처리를 보강하고, 동시 요청에서 생기던 경쟁 문제를 해소했습니다.</li>
             <li>앱: 여러 요청이 동시에 401을 받아도 토큰 갱신은 한 번만 하도록 공유, 세션 만료 시 작성 중인 성과가 유실되지 않도록 보호</li>
           </ul>
         </article>
         <article class="case">
           <h3><span>05</span>운영에 영향 없는 개발 환경 구축</h3>
-          <p>운영 GIS DB 전체를 복제한 샌드박스와 별도 개발 서버를 만들고, 개발판 앱은 패키지를 분리해 운영판 옆에 나란히 설치되도록(DEV 리본 표시) 했습니다. 테스트용 기기로 두 환경이 섞이지 않음을 확인했습니다.</p>
+          <p>운영과 분리된 개발용 DB와 서버를 만들고, 개발판 앱은 패키지를 분리해 운영판 옆에 나란히 설치되도록(DEV 리본 표시) 했습니다. 두 환경이 섞이지 않음을 기기에서 확인했습니다.</p>
           <figure class="diagram">
 <pre class="mermaid">
-flowchart LR
+flowchart TB
   subgraph PROD["운영"]
+    direction LR
     PA["운영 앱"] --> PS["운영 API"] --> PD[("운영 DB")]
   end
   subgraph DEV["개발"]
-    DA["개발 앱<br>별도 패키지 · DEV 리본"] --> DS["개발 API"] --> DD[("샌드박스 DB")]
+    direction LR
+    DA["개발 앱<br>별도 패키지 · DEV 리본"] --> DS["개발 API"] --> DD[("개발 DB")]
   end
-  PD -. "일괄 복제 / 삭제 스크립트" .-> DD
 </pre>
           </figure>
         </article>
