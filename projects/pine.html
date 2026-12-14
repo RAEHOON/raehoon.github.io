@@ -66,12 +66,8 @@
       <figure class="diagram">
 <pre class="mermaid">
 flowchart LR
-  TIF["드론 정사영상 원본<br>GeoTIFF 9.4GB · 3.4cm"] --> TILE["Python 타일 생성<br>WebP z0~7"]
-  SRC["감염목 조사 원본<br>14,351본"] --> DATA["Python 데이터 처리<br>지적 · 방제구역 · 격자"]
-  VW["V-World<br>행정경계 · 배경지도"] --> DATA
-  TILE --> WEB["관제 웹<br>Leaflet · 정적 사이트"]
-  DATA --> WEB
-  IMG["회차별 합성 영상<br>미탐지 수목 · 벌채지 복원"] --> WEB
+  SRC["드론 정사영상 · 조사 자료"] --> PY["Python 처리<br>영상 타일 · 공간 데이터"]
+  PY --> WEB["관제 웹<br>Leaflet"]
 </pre>
       </figure>
       <ul>
