@@ -77,3 +77,14 @@
   .d-sec{padding:22px 18px}
   .d-next{grid-template-columns:1fr}
 }
+
+/* 작동 화면 */
+.shots{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.shot{margin:0;flex:1 1 220px;min-width:0}
+.shot.wide{flex-basis:100%}
+.shot.mid{flex:2 1 340px}
+.shot.tall{flex:1 1 200px;max-width:280px}
+.shot a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#0f1422;box-shadow:0 14px 22px -20px rgba(19,26,43,.6)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:.84rem;color:var(--mute);margin-top:7px;line-height:1.45}
+@media (max-width:599px){.shot.tall{flex-basis:calc(50% - 7px);max-width:none}}
