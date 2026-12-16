@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 공부했니? · 공부 인증 앱 (해커톤) | 한래훈 포트폴리오</title>
+<meta name="description" content="그날 공부한 것을 찍어 올려 기록하고, 그 달의 베스트 · 워스트를 실시간 랭킹으로 보는 공부 인증 앱입니다. 해커톤에서 3인 팀장으로 24시간 안에 완성했고, 서버를 맡았습니다.">
+<meta property="og:title" content="오늘 공부했니? · 공부 인증 앱 (해커톤)">
+<meta property="og:description" content="그날 공부한 것을 찍어 올려 기록하고, 그 달의 베스트 · 워스트를 실시간 랭킹으로 보는 공부 인증 앱입니다. 해커톤에서 3인 팀장으로 24시간 안에 완성했고, 서버를 맡았습니다.">
+<meta property="og:url" content="https://raehoon.com/apps/study.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+<link rel="stylesheet" href="../assets/app-detail.css">
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+</head>
+<body class="detail" style="--pc:#1fae6b">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-b"><em>B</em>만든 앱</a></li>
+    <li><a href="deskterior.html">Deskterior →</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-study">← 냉장고로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">B-04 · 상품 상세정보</span>
+      <div class="d-app-head"><span class="app-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-4-11-4-18-3v28c7-1 13-1 18 3 5-4 11-4 18-3V9c-7-1-13-1-18 3z"/><path d="M24 12v28"/><path d="M29 24l4 4 7-9"/></svg></span><h1>오늘 공부했니?</h1></div>
+      <p class="d-lead">그날 공부한 것을 찍어 올려 기록하고, 그 달의 <strong>베스트 · 워스트를 실시간 랭킹</strong>으로 보는 공부 인증 앱입니다. 해커톤에서 3인 팀장으로 24시간 안에 완성했고, 서버를 맡았습니다.</p>
+      <div class="d-badges"><span class="d-badge hot">24시간 해커톤</span><span class="d-badge">3인 팀장 · 기여 40%</span></div>
+      <dl class="facts-tbl">
+        <div><dt>기간</dt><dd>2025.12.15 ~ 12.16</dd></div>
+        <div><dt>구분</dt><dd>해커톤 팀 프로젝트</dd></div>
+        <div><dt>역할</dt><dd>팀장 · 서버 구축</dd></div>
+        <div><dt>기술</dt><dd>Android(Kotlin) · Retrofit2 · PHP 서버 API · Postman · GitHub</dd></div>
+      </dl>
+      <div class="d-links"><a class="main" href="https://youtu.be/HI4Grrag9TQ" target="_blank" rel="noopener">시연 영상 (YouTube) →</a><a href="https://github.com/RAEHOON/Hackathon" target="_blank" rel="noopener">GitHub →</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#video">시연 영상</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#points">만들면서</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="video">
+      <h2>시연 영상</h2>
+      <button class="yt" type="button" data-id="HI4Grrag9TQ" aria-label="오늘 공부했니? 시연 영상 재생"><span class="play"></span><span class="cap">▶ 오늘 공부했니? 시연 영상</span></button>
+      <p class="d-note">누르면 이 자리에서 재생됩니다. 앱을 실제로 쓰는 모습을 담았습니다.</p>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <h3>공부 인증</h3>
+      <ul>
+        <li>공부한 내용을 사진으로 찍어 올리면 날짜별로 기록됩니다.</li>
+        <li>홈에서 오늘 누가 무엇을 올렸는지 보고, 게시물을 눌러 자세히 봅니다.</li>
+      </ul>
+      <h3>랭킹 · 알림</h3>
+      <ul>
+        <li>그 달의 베스트 · 워스트를 실시간 랭킹으로 보여 줍니다.</li>
+        <li>다른 사람 페이지 보기, 알림 화면.</li>
+      </ul>
+      <h3>계정</h3>
+      <ul>
+        <li>아이디 · 이메일 · 비밀번호 · 닉네임 단계별 회원가입과 입력 검증, 닉네임 중복 확인.</li>
+        <li>아이디 · 비밀번호 찾기, 프로필 수정, 비밀번호 재설정, 회원 탈퇴.</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="points">
+      <h2>만들면서 신경 쓴 점</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>24시간 안에 끝내는 진행</h3>
+          <p>팀장으로서 역할을 먼저 나누고, 1시간마다 진행 상황을 점검했습니다. 막힌 팀원을 꾸준히 확인해 해결 방안을 함께 찾았습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>꼬이지 않는 협업</h3>
+          <p>GitHub로 협업하며 커밋 · 푸시 · 풀을 할 때마다 바로 팀에 알려 충돌을 막았습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>서버 담당</h3>
+          <p>GET과 POST 요청을 나눠 API를 만들고, Postman으로 시험을 마친 뒤 팀원들에게 공유했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="scorebook.html"><small>← 이전 상품 · B-03</small><strong>악보를보자 (ScoreBook)</strong></a>
+      <a class="r" href="deskterior.html"><small>다음 상품 · B-05 →</small><strong>Deskterior</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script src="../assets/app-detail.js" defer></script>
+</body>
+</html>

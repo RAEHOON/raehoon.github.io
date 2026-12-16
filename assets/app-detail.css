@@ -1,0 +1,61 @@
+/* 앱 상세정보 — B 냉장고의 각 앱을 스크린샷과 함께 자세히 보는 페이지 (detail.css 위에 얹음) */
+.d-app-head{display:flex;gap:16px;align-items:center;margin-top:12px}
+.d-app-head .app-mark{flex:none;width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:var(--pc);color:#fff;box-shadow:0 8px 18px -10px var(--pc)}
+.d-app-head .app-mark img{width:100%;height:100%;border-radius:18px;object-fit:cover}
+.d-app-head .app-mark svg{width:38px;height:38px}
+.d-app-head h1{margin:0}
+.d-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.d-links a{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);transition:background .2s,color .2s}
+.d-links a:hover{background:var(--ink);color:#fff}
+.d-links a.main{background:var(--pc);border-color:var(--pc);color:#fff}
+.d-links a.main:hover{filter:brightness(1.08)}
+.d-links svg{width:16px;height:16px;fill:currentColor}
+
+/* 스크린샷 진열 */
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:thin}
+.shot{flex:none;scroll-snap-align:start;margin:0;width:200px}
+.shots.wide .shot{width:min(460px,78vw)}
+.shots.mixed .shot{width:auto}
+.shots.mixed .shot img{height:300px;width:auto}
+.shot button{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(19,26,43,.1),0 14px 22px -16px rgba(19,26,43,.6);transition:transform .2s}
+.shot button:hover{transform:translateY(-3px)}
+.shot img{display:block;width:100%;height:auto;background:#eef1f4}
+.shot figcaption{font-size:.84rem;color:var(--mute);font-weight:600;margin-top:8px;line-height:1.45}
+.shots-hint{font-size:.8rem;color:var(--mute);margin-top:2px}
+
+/* 실제로 돌아가는 화면 (영상) */
+.live{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:6px}
+.live video{width:100%;height:auto;aspect-ratio:405/720;border-radius:18px;background:#111;box-shadow:0 0 0 6px #131a2b,0 20px 30px -18px rgba(19,26,43,.8);display:block}
+.live p{margin:0}
+.live .tag-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.76rem;font-weight:700;color:#d6336c;margin-bottom:8px}
+.live .tag-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#e03131;animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.25}}
+
+/* 유튜브 시연 영상 (누르면 재생) */
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#131a2b center/cover no-repeat;box-shadow:0 18px 28px -20px rgba(19,26,43,.8)}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55))}
+.yt .play{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:#e03131;display:grid;place-items:center;z-index:1;transition:transform .2s}
+.yt:hover .play{transform:scale(1.08)}
+.yt .play::before{content:"";border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.yt .cap{position:absolute;left:16px;bottom:12px;color:#fff;font-weight:800;font-size:.95rem;z-index:1;text-align:left}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* 크게 보기 */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,12,28,.92);display:none;align-items:center;justify-content:center;padding:56px 16px 24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.lb p{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#d8deeb;font-size:.9rem;font-weight:600}
+.lb button{position:absolute;top:12px;border:0;background:rgba(255,255,255,.12);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.lb .x{right:14px}
+.lb .pv{left:14px;top:50%;margin-top:-22px}
+.lb .nx{right:14px;top:50%;margin-top:-22px}
+.lb button:hover{background:rgba(255,255,255,.24)}
+
+@media (max-width:899px){
+  .live{grid-template-columns:1fr}
+  .live video{max-width:240px;margin:0 auto}
+  .shot{width:160px}
+  .shots.mixed .shot img{height:220px}
+  .d-app-head .app-mark{width:56px;height:56px;border-radius:14px}
+  .d-app-head .app-mark svg{width:30px;height:30px}
+}

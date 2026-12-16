@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BossTimer · OCR 보스 패턴 타이머 (Windows) | 한래훈 포트폴리오</title>
+<meta name="description" content="게임 화면에 뜨는 보스 알림 문구를 Windows 내장 한국어 OCR로 읽어, 다음 패턴이 올 때를 타이머와 음성으로 알려 주는 PC 프로그램입니다. 설치 없이 exe 하나로 실행됩니다.">
+<meta property="og:title" content="BossTimer · OCR 보스 패턴 타이머 (Windows)">
+<meta property="og:description" content="게임 화면에 뜨는 보스 알림 문구를 Windows 내장 한국어 OCR로 읽어, 다음 패턴이 올 때를 타이머와 음성으로 알려 주는 PC 프로그램입니다. 설치 없이 exe 하나로 실행됩니다.">
+<meta property="og:url" content="https://raehoon.com/apps/bosstimer.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+<link rel="stylesheet" href="../assets/app-detail.css">
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+</head>
+<body class="detail" style="--pc:#e03131">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-b"><em>B</em>만든 앱</a></li>
+    <li><a href="planet.html">플래닛 도우미 →</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-bosstimer">← 냉장고로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">B-08 · 상품 상세정보</span>
+      <div class="d-app-head"><span class="app-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="15"/><path d="M24 27V17M24 27l7 4M19 5h10M24 5v7M37 13l3-3"/></svg></span><h1>BossTimer</h1></div>
+      <p class="d-lead">게임 화면에 뜨는 보스 알림 문구를 <strong>Windows 내장 한국어 OCR</strong>로 읽어, 다음 패턴이 올 때를 타이머와 음성으로 알려 주는 PC 프로그램입니다. 설치 없이 exe 하나로 실행됩니다.</p>
+      <div class="d-badges"><span class="d-badge">설치 없는 exe 하나</span><span class="d-badge">게임을 건드리지 않고 화면만 읽음</span></div>
+      <dl class="facts-tbl">
+        <div><dt>구분</dt><dd>개인 프로젝트</dd></div>
+        <div><dt>플랫폼</dt><dd>Windows 10 · 11</dd></div>
+        <div><dt>배포</dt><dd>단일 실행 파일 + 사용 설명서</dd></div>
+        <div><dt>기술</dt><dd>C# · .NET Framework · Windows OCR · 음성 합성</dd></div>
+      </dl>
+      <div class="d-links"><a href="https://github.com/RAEHOON/BossTimer" target="_blank" rel="noopener">GitHub →</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#shots">스크린샷</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#points">만들면서</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="shots">
+      <h2>스크린샷</h2>
+      <div class="shots mixed">
+        <figure class="shot"><button type="button" aria-label="처음 화면 · 지금 눌러야 할 버튼만 흰색 크게 보기"><img src="../assets/apps/bosstimer/main_first.webp" alt="BossTimer · 처음 화면 · 지금 눌러야 할 버튼만 흰색" loading="lazy"></button><figcaption>처음 화면 · 지금 눌러야 할 버튼만 흰색</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="감시 중 · 읽은 글자와 찾은 모양 표시 크게 보기"><img src="../assets/apps/bosstimer/main_running.webp" alt="BossTimer · 감시 중 · 읽은 글자와 찾은 모양 표시" loading="lazy"></button><figcaption>감시 중 · 읽은 글자와 찾은 모양 표시</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="게임 위에 뜨는 타이머 창 크게 보기"><img src="../assets/apps/bosstimer/overlay.webp" alt="BossTimer · 게임 위에 뜨는 타이머 창" loading="lazy"></button><figcaption>게임 위에 뜨는 타이머 창</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="두 패턴이 겹칠 때 미리 알림 크게 보기"><img src="../assets/apps/bosstimer/overlay_overlap.webp" alt="BossTimer · 두 패턴이 겹칠 때 미리 알림" loading="lazy"></button><figcaption>두 패턴이 겹칠 때 미리 알림</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="타이머 문구 · 시간 편집 크게 보기"><img src="../assets/apps/bosstimer/edit.webp" alt="BossTimer · 타이머 문구 · 시간 편집" loading="lazy"></button><figcaption>타이머 문구 · 시간 편집</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="설정 크게 보기"><img src="../assets/apps/bosstimer/settings.webp" alt="BossTimer · 설정" loading="lazy"></button><figcaption>설정</figcaption></figure>
+      </div>
+      <p class="shots-hint">옆으로 넘겨 보고, 누르면 크게 볼 수 있어요.</p>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <h3>화면 읽기</h3>
+      <ul>
+        <li>보스 알림 문구가 뜨는 한 줄만 마우스로 끌어 지정하면, 그 영역의 글자를 Windows 내장 OCR로 계속 읽습니다.</li>
+        <li>글자 없이 모양으로만 알 수 있는 패턴(붉은 문양 · 분홍빛 소용돌이)은 색 배치로 찾습니다.</li>
+      </ul>
+      <h3>타이머 · 음성</h3>
+      <ul>
+        <li>문구나 모양이 뜨면 해당 타이머가 자동으로 시작되고, 시간이 되면 “텔포 준비”처럼 음성으로 알려 줍니다.</li>
+        <li>게임 위에 뜨는 작은 타이머 창, 3초 아래로 내려가면 빨간색, 끌어서 원하는 자리로.</li>
+        <li>두 패턴이 10초 안으로 겹치면 미리 노란 표시를 띄우고 한 번에 “겹침”으로 말합니다.</li>
+      </ul>
+      <h3>편집 · 설정</h3>
+      <ul>
+        <li>타이머 문구 · 시간 추가와 편집, 알림 시간 조정, 설정은 exe 옆 파일에만 저장.</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="points">
+      <h2>만들면서 신경 쓴 점</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>게임은 건드리지 않기</h3>
+          <p>게임 프로그램 안을 들여다보거나 키를 대신 누르지 않고, 사용자가 지정한 화면 영역만 읽습니다. 인터넷으로 아무것도 보내지 않습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>처음 쓰는 사람도</h3>
+          <p>지금 눌러야 할 버튼만 흰색으로 보여 주고, SmartScreen 경고를 넘기는 방법까지 그림으로 담은 사용 설명서(PDF)를 함께 만들었습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>글자가 없는 패턴</h3>
+          <p>알림 문구가 없는 패턴은 보스 팔에 뜨는 문양 · 소용돌이를 색 배치로 찾아, 글자 인식과 같은 타이머 흐름에 태웠습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="triple-rune.html"><small>← 이전 상품 · B-07</small><strong>트리플 룬 디펜스</strong></a>
+      <a class="r" href="planet.html"><small>다음 상품 · B-09 →</small><strong>플래닛 도우미</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script src="../assets/app-detail.js" defer></script>
+</body>
+</html>

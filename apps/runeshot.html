@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>룬빨 마법사 · 세로형 디펜스 게임 | 한래훈 포트폴리오</title>
+<meta name="description" content="세 갈래 길로 내려오는 몬스터를 막는 세로형 디펜스 게임입니다. 마법사를 좌우로 끌어 막고, 적을 쓰러뜨려 모은 충전으로 룬석 세 개에 강화를 새깁니다. 그림과 소리까지 모두 코드로 만들었습니다.">
+<meta property="og:title" content="룬빨 마법사 · 세로형 디펜스 게임">
+<meta property="og:description" content="세 갈래 길로 내려오는 몬스터를 막는 세로형 디펜스 게임입니다. 마법사를 좌우로 끌어 막고, 적을 쓰러뜨려 모은 충전으로 룬석 세 개에 강화를 새깁니다. 그림과 소리까지 모두 코드로 만들었습니다.">
+<meta property="og:url" content="https://raehoon.com/apps/runeshot.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+<link rel="stylesheet" href="../assets/app-detail.css">
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+</head>
+<body class="detail" style="--pc:#f08c00">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-b"><em>B</em>만든 앱</a></li>
+    <li><a href="triple-rune.html">트리플 룬 디펜스 →</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-rune">← 냉장고로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">B-06 · 상품 상세정보</span>
+      <div class="d-app-head"><span class="app-mark"><img src="../assets/apps/runeshot/icon.png" alt="" width="72" height="72"></span><h1>룬빨 마법사 (Runeshot)</h1></div>
+      <p class="d-lead">세 갈래 길로 내려오는 몬스터를 막는 세로형 디펜스 게임입니다. 마법사를 좌우로 끌어 막고, 적을 쓰러뜨려 모은 충전으로 <strong>룬석 세 개에 강화</strong>를 새깁니다. 그림과 소리까지 모두 코드로 만들었습니다.</p>
+      <div class="d-badges"><span class="d-badge hot">Google Play 비공개 테스트</span><span class="d-badge">광고 · 결제 없는 무료판</span></div>
+      <dl class="facts-tbl">
+        <div><dt>구분</dt><dd>개인 프로젝트</dd></div>
+        <div><dt>플랫폼</dt><dd>Android 세로형 게임</dd></div>
+        <div><dt>구조</dt><dd>HTML5 게임 + WebView 껍데기</dd></div>
+        <div><dt>기술</dt><dd>JavaScript · HTML5 Canvas · Web Audio · Java</dd></div>
+      </dl>
+      <div class="d-links"><a href="https://github.com/RAEHOON/rune-gunner" target="_blank" rel="noopener">GitHub →</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#live">실제 플레이</a></li>
+      <li><a href="#shots">스크린샷</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#points">만들면서</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="live">
+      <h2>실제 플레이 화면</h2>
+      <div class="live">
+        <video src="../assets/apps/runeshot/play.mp4" poster="../assets/apps/runeshot/play-poster.jpg" autoplay muted loop playsinline preload="metadata" width="405" height="720" aria-label="룬빨 마법사 (Runeshot) 실제 플레이 영상"></video>
+        <div><span class="tag-live">LIVE · 실제 게임 화면</span><p>실제 게임을 그대로 실행해 녹화한 화면입니다. 마법사를 좌우로 끌어 세 길을 오가며 막고, 충전이 차면 <b>룬 강화</b>로 룬석 세 개를 새로 새깁니다.</p></div>
+      </div>
+    </section>
+
+    <section class="d-sec" id="shots">
+      <h2>스크린샷</h2>
+      <div class="shots">
+        <figure class="shot"><button type="button" aria-label="세 갈래 길로 몰려오는 적 크게 보기"><img src="../assets/apps/runeshot/screenshot-1-battle.webp" alt="룬빨 마법사 (Runeshot) · 세 갈래 길로 몰려오는 적" width="432" height="768" loading="lazy"></button><figcaption>세 갈래 길로 몰려오는 적</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="전장마다 다른 보스 크게 보기"><img src="../assets/apps/runeshot/screenshot-2-boss.webp" alt="룬빨 마법사 (Runeshot) · 전장마다 다른 보스" width="432" height="768" loading="lazy"></button><figcaption>전장마다 다른 보스</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="트리플 필살기 크게 보기"><img src="../assets/apps/runeshot/screenshot-3-ultimate.webp" alt="룬빨 마법사 (Runeshot) · 트리플 필살기" width="432" height="768" loading="lazy"></button><figcaption>트리플 필살기</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="두 룬을 키우면 룬 진화 크게 보기"><img src="../assets/apps/runeshot/screenshot-4-evolution.webp" alt="룬빨 마법사 (Runeshot) · 두 룬을 키우면 룬 진화" width="432" height="768" loading="lazy"></button><figcaption>두 룬을 키우면 룬 진화</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="영웅 9명 크게 보기"><img src="../assets/apps/runeshot/screenshot-5-heroes.webp" alt="룬빨 마법사 (Runeshot) · 영웅 9명" width="432" height="768" loading="lazy"></button><figcaption>영웅 9명</figcaption></figure>
+        <figure class="shot"><button type="button" aria-label="전장 5곳 · 스테이지 50개 크게 보기"><img src="../assets/apps/runeshot/screenshot-6-stages.webp" alt="룬빨 마법사 (Runeshot) · 전장 5곳 · 스테이지 50개" width="432" height="768" loading="lazy"></button><figcaption>전장 5곳 · 스테이지 50개</figcaption></figure>
+      </div>
+      <p class="shots-hint">옆으로 넘겨 보고, 누르면 크게 볼 수 있어요.</p>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <h3>룬 강화</h3>
+      <ul>
+        <li>룬석 세 개에 화력 · 연사 · 다연발 · 관통 · 폭발 · 빙결 · 수정탑 중 이번 강화가 나옵니다. 같은 룬 둘이면 더블, 셋이면 트리플과 필살기.</li>
+        <li>마음에 드는 룬석은 고정하고 다시 강화. 더블이 안 나오면 게이지가 쌓여 다음엔 반드시 더블.</li>
+      </ul>
+      <h3>판마다 다른 빌드</h3>
+      <ul>
+        <li>두 룬을 함께 키우면 룬 진화(유성탄 · 탄막 폭풍 · 얼음 창 · 빙하 파열 …).</li>
+        <li>보스와 엘리트를 잡고 특성을 골라 룬이 나오는 비율까지 바꿉니다. 영웅 9명, 영웅 레벨업.</li>
+      </ul>
+      <h3>오래 즐기기</h3>
+      <ul>
+        <li>전장 5곳 · 스테이지 50개, 스테이지마다 바뀌는 특징과 전장별 보스.</li>
+        <li>깬 스테이지를 더 어렵게 도전하는 시련, 날마다 규칙이 바뀌는 오늘의 도전. 오프라인 플레이, 한국어 · 영어 등 여러 언어.</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="points">
+      <h2>만들면서 신경 쓴 점</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>그림과 소리를 전부 코드로</h3>
+          <p>캐릭터 · 룬 · 적은 모두 도형으로 그리고(sprites.js), 효과음과 음악도 코드로 만들었습니다. 이모지는 기기마다 달라 보여서 캐릭터에 쓰지 않았습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>확률표는 실제 판정 코드로</h3>
+          <p>게임 안 “확률표”를 실제 판정 함수로 계산해 보여 줘서, 표와 실제가 어긋나지 않습니다. 룬 강화는 플레이로만 충전되고 돈으로 팔지 않습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>PC에서 바로 시험</h3>
+          <p>게임 본체가 HTML5라 PC 브라우저에서 바로 돌려 보고, 콘솔의 자동 시험 함수로 스테이지별 밸런스를 여러 판 돌려 맞췄습니다. 안드로이드 쪽은 WebView와 브리지만 둔 얇은 껍데기입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="deskterior.html"><small>← 이전 상품 · B-05</small><strong>Deskterior</strong></a>
+      <a class="r" href="triple-rune.html"><small>다음 상품 · B-07 →</small><strong>트리플 룬 디펜스</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script src="../assets/app-detail.js" defer></script>
+</body>
+</html>
