@@ -29,6 +29,8 @@
 
     if (/(^|\/)projects\/[\w-]+\.html/.test(href) || (/^[\w-]+\.html$/.test(href) && /\/projects\//.test(location.pathname))) {
       window.gtag('event', 'project_detail_click', { item_name: item, link_text: label, link_url: a.href });
+    } else if (/(^|\/)apps\/[\w-]+\.html/.test(href) || (/^[\w-]+\.html$/.test(href) && /\/apps\//.test(location.pathname))) {
+      window.gtag('event', 'app_detail_click', { item_name: item, link_text: label, link_url: a.href });
     } else if (/^https?:/i.test(href) && a.hostname !== location.hostname) {
       var kind = /play\.google\.com/.test(a.hostname) ? 'play_store'
         : /github\.com/.test(a.hostname) ? 'github'

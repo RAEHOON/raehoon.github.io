@@ -425,3 +425,7 @@ h1{font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.28;letter-spacing:-.03em;f
 .fab-close:hover{background:rgba(255,255,255,.08);color:#fff}
 @media (prefers-reduced-motion:reduce){.fab-contact,.fab-card,.intro .fab-contact{animation:none;transition:none}}
 @media print{.fab-contact{display:none}}
+
+/* 냉장고 앱 카드의 자세히 보기 (apps/*.html) */
+.links a.more{background:var(--pc)}
+.links a.more:hover{background:var(--ink)}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maribot · 학교 자료 기반 채팅 안내 앱 | 한래훈 포트폴리오</title>
+<meta name="description" content="학교가 올린 자료 안에서만 학생들의 질문에 답해 행정업무 부담을 덜어 주는 채팅 안내 앱입니다. 앱과 웹을 함께 개발했습니다.">
+<meta property="og:title" content="Maribot · 학교 자료 기반 채팅 안내 앱">
+<meta property="og:description" content="학교가 올린 자료 안에서만 학생들의 질문에 답해 행정업무 부담을 덜어 주는 채팅 안내 앱입니다. 앱과 웹을 함께 개발했습니다.">
+<meta property="og:url" content="https://raehoon.com/apps/maribot.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://raehoon.com/assets/og.jpg">
+<meta name="theme-color" content="#080c1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317c6a1'/><path d='M12 28h40v22H12z' fill='white'/><path d='M8 18h48l-3 12H11z' fill='%23080c1c'/><rect x='27' y='36' width='10' height='14' fill='%2317c6a1'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/detail.css">
+<link rel="stylesheet" href="../assets/app-detail.css">
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+</head>
+<body class="detail" style="--pc:#2f7cf6">
+
+<nav class="topnav" aria-label="매장 안내">
+  <a class="brand" href="../" aria-label="HOON'S 편의점 처음으로"><b>HOON'S</b><i>편의점</i></a>
+  <ul>
+    <li><a href="../#aisle-b"><em>B</em>만든 앱</a></li>
+    <li><a href="scorebook.html">악보를보자 →</a></li>
+  </ul>
+</nav>
+
+<header class="d-head">
+  <div class="wrap">
+    <a class="d-back" href="../#p-maribot">← 냉장고로 돌아가기</a>
+    <div class="d-label">
+      <span class="d-code">B-02 · 상품 상세정보</span>
+      <div class="d-app-head"><span class="app-mark"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="15" width="32" height="22" rx="7"/><path d="M24 15V8M16 43l4-6M4 24v6M44 24v6"/><circle cx="24" cy="6" r="2"/><circle cx="18" cy="25" r="2.500"/><circle cx="30" cy="25" r="2.500"/><path d="M19 31.500h10"/></svg></span><h1>Maribot</h1></div>
+      <p class="d-lead">학교가 올린 자료 안에서만 학생들의 질문에 답해 <strong>행정업무 부담을 덜어 주는</strong> 채팅 안내 앱입니다. 앱과 웹을 함께 개발했습니다.</p>
+      <div class="d-badges"><span class="d-badge">첫 개인 프로젝트</span><span class="d-badge">기여 100%</span></div>
+      <dl class="facts-tbl">
+        <div><dt>기간</dt><dd>2025.04 ~ 2025.12</dd></div>
+        <div><dt>구분</dt><dd>개인 프로젝트</dd></div>
+        <div><dt>플랫폼</dt><dd>Android 앱 + 웹</dd></div>
+        <div><dt>기술</dt><dd>Kotlin · MVVM · LiveData · Retrofit2 · Room · LLM API</dd></div>
+      </dl>
+      <div class="d-links"><a class="main" href="https://youtu.be/1syqHJ1ityQ" target="_blank" rel="noopener">시연 영상 (YouTube) →</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="d-body">
+  <aside class="d-toc" aria-label="목차">
+    <b>CONTENTS</b>
+    <ol>
+      <li><a href="#video">시연 영상</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#points">만들면서</a></li>
+    </ol>
+  </aside>
+
+  <main class="d-main">
+    <section class="d-sec" id="video">
+      <h2>시연 영상</h2>
+      <button class="yt" type="button" data-id="1syqHJ1ityQ" aria-label="Maribot 시연 영상 재생"><span class="play"></span><span class="cap">▶ Maribot 시연 영상</span></button>
+      <p class="d-note">누르면 이 자리에서 재생됩니다. 앱을 실제로 쓰는 모습을 담았습니다.</p>
+    </section>
+
+    <section class="d-sec" id="features">
+      <h2>주요 기능</h2>
+      <h3>채팅 안내</h3>
+      <ul>
+        <li>학교가 올린 자료를 바탕으로 학생 질문에 답합니다. LLM API를 연동하되 응답 범위를 학교 자료 안으로 제한했습니다.</li>
+        <li>응답 실패 · 지연에 대한 예외 처리, 지난 대화 저장과 다시 보기.</li>
+      </ul>
+      <h3>학교 정보</h3>
+      <ul>
+        <li>공지사항 목록, 학교 자료실(라이브러리).</li>
+        <li>회원가입 때 학교 검색(전국 대학 표준데이터 · 학과정보 Open API), 이메일 인증, 아이디 · 비밀번호 찾기.</li>
+      </ul>
+      <h3>계정</h3>
+      <ul>
+        <li>로그인 세션을 기기에 저장(Room)해 다시 열면 바로 이어집니다.</li>
+        <li>설정 화면에서 계정 · 앱 설정 관리.</li>
+      </ul>
+    </section>
+
+    <section class="d-sec" id="points">
+      <h2>만들면서 신경 쓴 점</h2>
+      <div class="cases">
+        <article class="case">
+          <h3><span>01</span>기획부터 다시</h3>
+          <p>첫 프로젝트라 중간에 구조와 구성이 자주 바뀌어 어려움이 컸습니다. 이후 시퀀스 다이어그램 · 피그마 · 씨랩으로 시나리오와 기능 흐름을 먼저 정리하고 개발했습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>02</span>MVVM으로 정리</h3>
+          <p>UI와 로직을 나누고 LiveData로 화면 상태를 관리해 가독성과 유지보수성을 높였습니다.</p>
+        </article>
+        <article class="case">
+          <h3><span>03</span>앱 · 웹 동시 개발</h3>
+          <p>앱과 웹이 같은 서버를 쓰기 때문에, 서버 연동 오류를 줄이도록 API 구조부터 먼저 설계했습니다.</p>
+        </article>
+      </div>
+      <p class="d-note">소스 저장소는 비공개라 화면은 시연 영상으로 보여 드립니다.</p>
+    </section>
+
+    <nav class="d-next" aria-label="다른 상품">
+      <a href="textviewer.html"><small>← 이전 상품 · B-01</small><strong>텍스트뷰어</strong></a>
+      <a class="r" href="scorebook.html"><small>다음 상품 · B-03 →</small><strong>악보를보자 (ScoreBook)</strong></a>
+    </nav>
+  </main>
+</div>
+
+<footer class="outro">
+  <div class="wrap">
+    <p class="bye">안녕히 가세요. 또 오세요!</p>
+    <p class="copy">© 2026 한래훈 (RAEHOON) · <a href="../">처음으로</a></p>
+  </div>
+</footer>
+
+<script src="../assets/app-detail.js" defer></script>
+</body>
+</html>
