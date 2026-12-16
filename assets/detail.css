@@ -42,11 +42,6 @@
 .d-sec ul li::before{content:"";position:absolute;left:3px;top:.66em;width:7px;height:7px;border-radius:2px;background:var(--pc)}
 .d-sec strong{color:var(--ink)}
 
-/* 구조도 */
-.diagram{margin:14px 0 6px;padding:18px 12px;border-radius:12px;background:#f6f8f8;border:1px solid var(--rule);overflow-x:auto;text-align:center}
-.diagram pre.mermaid{margin:0;font-family:var(--f-body);font-size:.85rem;color:var(--mute);white-space:pre}
-.diagram svg{height:auto;margin:0 auto;display:block}
-.diagram figcaption{font-size:.82rem;color:var(--mute);margin-top:8px}
 
 /* 문제 해결 카드 */
 .cases{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -82,3 +77,14 @@
   .d-sec{padding:22px 18px}
   .d-next{grid-template-columns:1fr}
 }
+
+/* 작동 화면 */
+.shots{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.shot{margin:0;flex:1 1 220px;min-width:0}
+.shot.wide{flex-basis:100%}
+.shot.mid{flex:2 1 340px}
+.shot.tall{flex:1 1 200px;max-width:280px}
+.shot a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#0f1422;box-shadow:0 14px 22px -20px rgba(19,26,43,.6)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:.84rem;color:var(--mute);margin-top:7px;line-height:1.45}
+@media (max-width:599px){.shot.tall{flex-basis:calc(50% - 7px);max-width:none}}
