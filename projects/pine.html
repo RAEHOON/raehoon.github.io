@@ -53,7 +53,6 @@
   <aside class="d-toc" aria-label="목차">
     <b>CONTENTS</b>
     <ol>
-      <li><a href="#arch">구조도</a></li>
       <li><a href="#features">주요 기능</a></li>
       <li><a href="#cases">문제 해결</a></li>
       <li><a href="#numbers">수치</a></li>
@@ -61,20 +60,6 @@
   </aside>
 
   <main class="d-main">
-    <section class="d-sec" id="arch">
-      <h2>구조도</h2>
-      <figure class="diagram">
-<pre class="mermaid">
-flowchart LR
-  SRC["드론 정사영상 · 조사 자료"] --> PY["Python 처리<br>영상 타일 · 공간 데이터"]
-  PY --> WEB["관제 웹<br>Leaflet"]
-</pre>
-      </figure>
-      <ul>
-        <li>빌드 과정 없는 정적 사이트로 만들어, 폴더를 웹 서버에 올리기만 하면 시연할 수 있습니다. 라이브러리·글꼴을 함께 넣어 외부 CDN 없이도 동작합니다.</li>
-        <li>영상 타일과 화면 데이터는 Python 스크립트로 원본에서 다시 만들 수 있게 남겼습니다.</li>
-      </ul>
-    </section>
 
     <section class="d-sec" id="features">
       <h2>주요 기능</h2>
@@ -118,7 +103,7 @@ flowchart LR
         <div class="num"><b>z0~7</b><span>WebP 영상 타일</span></div>
         <div class="num"><b>v0.1</b><span>프로그램 명세서 · 화면 설계서</span></div>
       </div>
-      <p class="d-note">사내 프로젝트라 소스 코드와 실제 화면은 공개하지 않고, 구조와 제가 만든 것 위주로 정리했습니다.</p>
+      <p class="d-note">사내 프로젝트라 소스 코드와 내부 구조는 공개하지 않고, 제가 만든 기능과 해결한 문제 위주로 정리했습니다.</p>
     </section>
 
     <nav class="d-next" aria-label="다른 상품">

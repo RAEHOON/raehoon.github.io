@@ -53,30 +53,13 @@
   <aside class="d-toc" aria-label="목차">
     <b>CONTENTS</b>
     <ol>
-      <li><a href="#arch">구조도</a></li>
       <li><a href="#features">주요 기능</a></li>
-      <li><a href="#height">정표고 계산 흐름</a></li>
       <li><a href="#cases">문제 해결</a></li>
       <li><a href="#numbers">수치 · 느낀 점</a></li>
     </ol>
   </aside>
 
   <main class="d-main">
-    <section class="d-sec" id="arch">
-      <h2>구조도</h2>
-      <figure class="diagram">
-<pre class="mermaid">
-flowchart LR
-  RCV["RTK GNSS 수신기"] -- "위치 · 보정" --> APP["태블릿 앱<br>Flutter"]
-  APP --> API["백엔드 API<br>FastAPI"]
-  ADMIN["관리 웹<br>Vue"] --> API
-  API --> GIS[("GIS 서버 · DB<br>GeoServer · PostGIS")]
-</pre>
-      </figure>
-      <ul>
-        <li>태블릿 앱과 관리 웹이 하나의 백엔드를 함께 쓰고, 여러 기관을 한 서버에서 운영할 수 있도록 설계했습니다.</li>
-      </ul>
-    </section>
 
     <section class="d-sec" id="features">
       <h2>주요 기능</h2>
@@ -87,24 +70,12 @@ flowchart LR
         <li>선·면 실측과 그리기, 선 분리·자르기, 지거 측량(건물 모서리 기준 직각 좌표)</li>
         <li>성과심사 대응: 관측 요건 검사, 누락 항목 표시</li>
         <li>내보내기: 납품 양식 SHP, CSV, 야장 PDF, 범위 지정 내보내기</li>
-        <li>작업요청 승인 흐름, 사진 첨부, 생체인증 로그인</li>
+        <li>작업요청, 사진 첨부, 생체인증 로그인</li>
         <li>국가 표준 지형지물 기호를 공통 스타일로 통일</li>
         <li>신규 기관 구축 작업을 자동화하는 도구 제작 (Python)</li>
       </ul>
     </section>
 
-    <section class="d-sec" id="height">
-      <h2>정표고 계산 흐름</h2>
-      <figure class="diagram">
-<pre class="mermaid">
-flowchart LR
-  N["수신기 위치 데이터"] --> H["타원체고 산출<br>이상값 판별 · 환산"]
-  H --> G["국가 지오이드 모델 적용"]
-  G --> P["폴대 높이 등 보정"]
-  P --> R["정표고 저장"]
-</pre>
-      </figure>
-    </section>
 
     <section class="d-sec" id="cases">
       <h2>문제 해결</h2>
@@ -139,19 +110,6 @@ flowchart LR
         <article class="case">
           <h3><span>05</span>운영에 영향 없는 개발 환경 구축</h3>
           <p>운영과 분리된 개발용 DB와 서버를 만들고, 개발판 앱은 패키지를 분리해 운영판 옆에 나란히 설치되도록(DEV 리본 표시) 했습니다. 두 환경이 섞이지 않음을 기기에서 확인했습니다.</p>
-          <figure class="diagram">
-<pre class="mermaid">
-flowchart TB
-  subgraph PROD["운영"]
-    direction LR
-    PA["운영 앱"] --> PS["운영 API"] --> PD[("운영 DB")]
-  end
-  subgraph DEV["개발"]
-    direction LR
-    DA["개발 앱<br>별도 패키지 · DEV 리본"] --> DS["개발 API"] --> DD[("개발 DB")]
-  end
-</pre>
-          </figure>
         </article>
       </div>
     </section>
@@ -165,7 +123,7 @@ flowchart TB
       </div>
       <h3>느낀 점</h3>
       <p class="d-quote">장비는 문서대로만 동작하지 않는다는 것을 몸으로 배웠습니다. 표고 오류도, 401 오류도 추측으로 고치려 했다면 원인에 닿지 못했을 것이고, 현장 로그를 한 줄씩 직접 보고 재현했기에 해결할 수 있었습니다. 또한 개발부터 운영까지 직접 책임지면서, 기능만큼이나 배포 절차와 환경 분리가 중요하다는 것을 알게 되었습니다.</p>
-      <p class="d-note">사내 프로젝트라 소스 코드와 실제 화면은 공개하지 않고, 구조와 제가 만든 것 위주로 정리했습니다.</p>
+      <p class="d-note">사내 프로젝트라 소스 코드와 내부 구조는 공개하지 않고, 제가 만든 기능과 해결한 문제 위주로 정리했습니다.</p>
     </section>
 
     <nav class="d-next" aria-label="다른 상품">

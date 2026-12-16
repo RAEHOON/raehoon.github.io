@@ -42,11 +42,6 @@
 .d-sec ul li::before{content:"";position:absolute;left:3px;top:.66em;width:7px;height:7px;border-radius:2px;background:var(--pc)}
 .d-sec strong{color:var(--ink)}
 
-/* 구조도 */
-.diagram{margin:14px 0 6px;padding:18px 12px;border-radius:12px;background:#f6f8f8;border:1px solid var(--rule);overflow-x:auto;text-align:center}
-.diagram pre.mermaid{margin:0;font-family:var(--f-body);font-size:.85rem;color:var(--mute);white-space:pre}
-.diagram svg{height:auto;margin:0 auto;display:block}
-.diagram figcaption{font-size:.82rem;color:var(--mute);margin-top:8px}
 
 /* 문제 해결 카드 */
 .cases{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}

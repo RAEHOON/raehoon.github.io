@@ -53,7 +53,6 @@
   <aside class="d-toc" aria-label="목차">
     <b>CONTENTS</b>
     <ol>
-      <li><a href="#arch">구조도</a></li>
       <li><a href="#features">주요 기능</a></li>
       <li><a href="#contract">계약 대응 (2026.12)</a></li>
       <li><a href="#builder">SHP 빌더</a></li>
@@ -63,24 +62,13 @@
   </aside>
 
   <main class="d-main">
-    <section class="d-sec" id="arch">
-      <h2>구조도</h2>
-      <figure class="diagram">
-<pre class="mermaid">
-flowchart LR
-  WEB["사무실 웹<br>Vue 3 · Leaflet"] --> API["백엔드 API<br>FastAPI"]
-  TAB["현장 태블릿 앱<br>Flutter"] --> API
-  API --> GIS[("GIS 서버 · DB<br>GeoServer · PostGIS")]
-</pre>
-      </figure>
-    </section>
 
     <section class="d-sec" id="features">
       <h2>주요 기능</h2>
       <ul>
         <li>레이어: GeoServer 스타일 규칙(SLD)을 읽어 세부분류 필터(CQL_FILTER)와 범례 아이콘(SVG)을 자동 생성, 점형 레이어는 줌 17부터 표시해 렌더링 부하 억제</li>
-        <li>행정구역 필터: 법정동 주소 검색 → 행정동 매핑(LATERAL JOIN), 레이어 검색 · 통계 · 내보내기, 수치지형도 · CAD 도면 프로젝트 지원</li>
-        <li>작업요청(민원): 수정·삭제 요청 → 관리자 검토 → 승인/반려 워크플로, 변경 전·후 비교, 요청 항목 클릭 시 해당 시설물로 이동·강조</li>
+        <li>행정구역 필터와 주소 검색, 레이어 검색 · 통계 · 내보내기, 수치지형도 · CAD 도면 프로젝트 지원</li>
+        <li>작업요청(민원) 처리와 변경 전·후 비교, 요청 항목 클릭 시 해당 시설물로 이동·강조</li>
         <li>공사 안내 등록·팝업, 연락처 마스킹, 날씨·미세먼지 위젯, 로드뷰</li>
         <li>계정·권한: JWT 인증, 권한별 기능 제어, 모바일 기기 등록·승인</li>
         <li>지도 도구: 거리·면적 측정, 겹친 레이어 선택 칩, 그리기·캡처</li>
@@ -135,7 +123,7 @@ flowchart LR
         </article>
         <article class="case">
           <h3><span>06</span>서버 없이 도는 전시 시연 빌드</h3>
-          <p>전시장 인터넷을 믿을 수 없어, 배경지도·시설물 타일과 시설물 데이터를 앱에 넣고 API 응답을 가로채는 데모 인터셉터로 전 흐름이 서버 없이 돌게 했습니다. 줌 17을 넘으면 GeoServer 스타일(SLD)을 옮긴 규칙으로 앱이 직접 그려 확대해도 기호 크기가 유지됩니다. 스위치는 컴파일 상수 하나라 운영 APK에는 데모 코드가 한 줄도 들어가지 않습니다.</p>
+          <p>전시장 인터넷을 믿을 수 없어, 배경지도·시설물 타일과 시설물 데이터를 앱에 넣고 API 응답을 가로채는 데모 인터셉터로 모든 기능이 서버 없이 돌게 했습니다. 줌 17을 넘으면 GeoServer 스타일(SLD)을 옮긴 규칙으로 앱이 직접 그려 확대해도 기호 크기가 유지됩니다. 스위치는 컴파일 상수 하나라 운영 APK에는 데모 코드가 한 줄도 들어가지 않습니다.</p>
         </article>
         <article class="case">
           <h3><span>07</span>접속 정보 분리와 성능</h3>
@@ -163,7 +151,7 @@ flowchart LR
       <p class="d-note">웹·앱 통합 매뉴얼 · 코드 분석 보고서 · 에러코드 정의서 · 설치 설명서를 함께 작성했습니다.</p>
       <h3>느낀 점</h3>
       <p class="d-quote">처음으로 웹과 앱을 하나의 백엔드에 붙이면서, 같은 기능이라도 클라이언트마다 인증 방식과 예외 처리가 달라야 한다는 것을 배웠습니다. 또한 부하 테스트 도구를 직접 만들면서, 성능을 감이 아닌 숫자로 판단하는 습관을 갖게 되었습니다.</p>
-      <p class="d-note">사내 프로젝트라 소스 코드와 실제 화면은 공개하지 않고, 구조와 제가 만든 것 위주로 정리했습니다.</p>
+      <p class="d-note">사내 프로젝트라 소스 코드와 내부 구조는 공개하지 않고, 제가 만든 기능과 해결한 문제 위주로 정리했습니다.</p>
     </section>
 
     <nav class="d-next" aria-label="다른 상품">
